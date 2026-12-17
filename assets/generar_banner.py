@@ -341,13 +341,20 @@ for nombre, (x, col) in AG.items():
 texto_tracking(ax, pos["COORDINADOR"][0], pos["COORDINADOR"][1] + 44, "A2A", 8.5, MONO, ROSA,
                tracking=2, ha="center", zorder=12)
 
-# el meteorólogo: nube con lluvia
-mx, my = pos["METEORÓLOGO"] + np.array([-62, 22])
-for (dx, dy, r) in ((0, 0, 10), (11, 4, 12), (23, 0, 9), (11, -3, 9)):
-    ax.add_patch(Circle((mx + dx, my + dy), r, facecolor=CREMA, edgecolor="none", alpha=0.92, zorder=11))
-for k in range(4):
-    x0 = mx + 2 + k * 7
-    ax.plot([x0, x0 - 3], [my - 12, my - 21], color=CIAN, lw=1.3, zorder=11, solid_capstyle="round")
+# el meteorólogo: viento y polvo. Jena Climate no trae precipitación pero sí
+# velocidad y ráfaga máxima de viento, y el polvo que el viento levanta de los
+# tranques es el cruce real entre los dos especialistas.
+mx, my = pos["METEORÓLOGO"] + np.array([-78, 24])
+for dy, largo, r in ((10, 40, 6.5), (0, 52, 8.0), (-10, 30, 5.5)):
+    y = my + dy
+    ang = np.linspace(-np.pi / 2, np.pi * 0.95, 40)
+    rizo_x = mx + largo + r * np.cos(ang)
+    rizo_y = y + r + r * np.sin(ang)
+    ax.plot(np.r_[mx, rizo_x], np.r_[y, rizo_y], color=CREMA, lw=1.8, alpha=0.92, zorder=11,
+            solid_capstyle="round")
+polvo = np.c_[mx + rng.uniform(4, 60, 14), my + rng.uniform(-16, 16, 14)]
+ax.scatter(polvo[:, 0], polvo[:, 1], s=rng.uniform(2, 7, 14), c=AMARILLO, alpha=0.55, zorder=10.5,
+           linewidths=0)
 
 # --- tipografía ------------------------------------------------------------
 TX, MD = W * 0.585, 56
