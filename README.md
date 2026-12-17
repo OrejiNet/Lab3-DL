@@ -13,7 +13,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 | Enunciado | Laboratorio 2, **Opción C — Agentes de IA** (`docs/enunciado_lab2.pdf`, sección 5) |
 | Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
-| Estado | 🚧 Recién partiendo: clases contadas, falta elegir qué archivos bajar |
+| Estado | 🚧 Datos bajados y revisados (13 parquet); falta la ficha del dataset y el EDA |
 
 ## El problema
 
@@ -27,6 +27,37 @@ La idea es un agente que ayude a revisar imágenes satelitales de faenas: el mod
 propio dice qué tipo de instalación ve en un parche y con qué confianza, y el
 agente decide si responde o se abstiene. El experimento central del enunciado
 (calibración, umbral de confianza y abstención) va justo sobre esa decisión.
+
+## Qué se obtiene
+
+**Un asistente** al que se le pasa un parche de imagen de una faena y se le pregunta
+qué hay ahí. Por ejemplo:
+
+- "¿Este parche es un botadero de estéril?" → *"Sí, es un botadero (confianza 0,91)."*
+- "¿Qué instalación aparece aquí?" → *"El modelo duda entre lixiviación y fondo (0,48).
+  Prefiero no clasificarlo; conviene revisarlo a mano."*
+- "Mañana se esperan ráfagas fuertes, ¿este tranque puede levantar polvo?" → el
+  coordinador le pregunta al analista si es un tranque y al meteorólogo cuánto viento
+  viene, y junta las dos respuestas.
+
+Las cifras de los ejemplos son ilustrativas. El uso que tengo en mente es ayudar a
+armar el catastro que le falta al SERNAGEOMIN: revisar muchas imágenes, registrar lo
+que el modelo reconoce con seguridad y mandar a revisión humana lo dudoso.
+
+**Una respuesta medida** a la pregunta de fondo: ¿un modelo calibrado que sabe
+abstenerse hace más confiable al agente? Para eso mido:
+
+- **El modelo:** F1 por clase en faenas que nunca vio, y qué tan honesta es su
+  confianza antes y después de calibrar (ECE y diagrama de confiabilidad).
+- **El agente:** en las 20 tareas comparo el LLM solo, el agente sin umbral, con
+  umbral sin calibrar y con umbral calibrado. Cuento aciertos, **errores entregados
+  con alta confianza** y abstenciones.
+- **El multiagente:** si repartir el trabajo entre analista y meteorólogo mejora algo,
+  y cuánto cuesta en tiempo y tokens.
+
+Lo que espero poder escribir al final es algo como "con el umbral calibrado el agente
+baja de X a Y errores con alta confianza, a cambio de abstenerse en Z tareas". Ese
+intercambio entre equivocarse menos y responder menos es lo que evalúa el experimento.
 
 ## Datos
 
