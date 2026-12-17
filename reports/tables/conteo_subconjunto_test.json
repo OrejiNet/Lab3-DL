@@ -1,0 +1,43 @@
+{
+  "parquets": [
+    "test-00000-of-00008.parquet",
+    "test-00002-of-00008.parquet",
+    "test-00005-of-00008.parquet",
+    "test-00007-of-00008.parquet"
+  ],
+  "columnas": [
+    "image",
+    "mask"
+  ],
+  "parches": 21815,
+  "umbral": 0.05,
+  "dominante": {
+    "otro": 18394,
+    "lixiviación en pilas (lh)": 501,
+    "instalaciones (mf)": 167,
+    "rajo abierto (op)": 708,
+    "planta de procesos (pp)": 62,
+    "acopio (sy)": 43,
+    "tranque de relaves (tsf)": 172,
+    "botadero de estéril (wr)": 1768
+  },
+  "parches_con_clase": {
+    "lixiviación en pilas (lh)": 605,
+    "instalaciones (mf)": 400,
+    "rajo abierto (op)": 915,
+    "planta de procesos (pp)": 145,
+    "acopio (sy)": 118,
+    "tranque de relaves (tsf)": 245,
+    "botadero de estéril (wr)": 2195
+  },
+  "fraccion_pixeles": {
+    "otro": 0.9054043812022798,
+    "lixiviación en pilas (lh)": 0.015164041180362567,
+    "instalaciones (mf)": 0.0020669570352789077,
+    "rajo abierto (op)": 0.022628320435605517,
+    "planta de procesos (pp)": 0.0009542664119800023,
+    "acopio (sy)": 0.0004483586900856635,
+    "tranque de relaves (tsf)": 0.0035653288528893537,
+    "botadero de estéril (wr)": 0.04976834619151817
+  }
+}

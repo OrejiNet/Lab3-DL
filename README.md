@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="RelaveNet — agente de IA que revisa faenas mineras en imágenes satelitales" width="840">
+</p>
+
 # Laboratorio 3 — Agente de IA con un modelo profundo propio (Opción C)
 
 Curso: **Fundamentos de Aprendizaje Profundo y Aplicaciones** — Semestre 2-2026
@@ -7,7 +11,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 |---|---|
 | Integrante | **Cristopher Angulo Ahumada** (trabajo individual) |
 | Enunciado | Laboratorio 2, **Opción C — Agentes de IA** (`docs/enunciado_lab2.pdf`, sección 5) |
-| Dataset del modelo propio | **LAMES**: parches Sentinel-2 de faenas mineras grandes de Chile, CC BY 4.0 |
+| Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
 | Estado | 🚧 Recién partiendo: clases contadas, falta elegir qué archivos bajar |
 
@@ -67,6 +71,35 @@ Lo que saco de esto:
   parquet suelto no representa la partición y hay que elegir qué archivos bajar.
 - Hay más lixiviación en validación que en entrenamiento (1.398 contra 1.154), cosa
   rara para una partición. Lo dejo anotado para el EDA.
+
+### El subconjunto que bajé
+
+Con la tabla de arriba elegí 13 archivos (6,6 GB) que cubren todas las clases:
+`train` 00, 03, 04, 12, 15, 23 y 24; `validation` 01 y 05; `test` 00, 02, 05 y 07.
+Ya juntando planta, acopio e instalaciones en una sola clase:
+
+| Clase | Entrenamiento | Validación | Prueba |
+|---|---:|---:|---:|
+| fondo | 34.782 | 9.055 | 18.394 |
+| botadero de estéril | 3.038 | 1.368 | 1.768 |
+| rajo abierto | 2.539 | 345 | 708 |
+| tranque de relaves | 1.877 | 185 | 172 |
+| lixiviación en pilas | 771 | 688 | 501 |
+| instalaciones de faena | 681 | 242 | 272 |
+
+Relaves queda con menos de 200 parches en validación y en prueba. Alcanza para medir,
+pero el intervalo de confianza de esa clase va a ser ancho.
+
+Pendiente para el EDA: al mirar los parches, la resolución parece bastante más fina que
+los 10 m/píxel de Sentinel-2 (se ven caminos y árboles sueltos). El README de LAMES
+nombra un `hires_tci_patch` además del de Sentinel-2, así que puede que estos parquet
+traigan la imagen de alta resolución. Hay que confirmarlo antes de escribir la ficha.
+
+### Banner
+
+`assets/generar_banner.py` genera `assets/banner.png`. Los tres parches de relave
+(`assets/relave_*.png`) son de LAMES (CC BY 4.0) y los dos mapas de activación del
+dibujo son convoluciones calculadas sobre uno de ellos.
 
 ## Estructura
 

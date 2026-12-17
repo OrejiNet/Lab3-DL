@@ -1,0 +1,46 @@
+{
+  "parquets": [
+    "train-00000-of-00027.parquet",
+    "train-00003-of-00027.parquet",
+    "train-00004-of-00027.parquet",
+    "train-00012-of-00027.parquet",
+    "train-00015-of-00027.parquet",
+    "train-00023-of-00027.parquet",
+    "train-00024-of-00027.parquet"
+  ],
+  "columnas": [
+    "image",
+    "mask"
+  ],
+  "parches": 43688,
+  "umbral": 0.05,
+  "dominante": {
+    "otro": 34782,
+    "lixiviación en pilas (lh)": 771,
+    "instalaciones (mf)": 231,
+    "rajo abierto (op)": 2539,
+    "planta de procesos (pp)": 233,
+    "acopio (sy)": 217,
+    "tranque de relaves (tsf)": 1877,
+    "botadero de estéril (wr)": 3038
+  },
+  "parches_con_clase": {
+    "lixiviación en pilas (lh)": 866,
+    "instalaciones (mf)": 539,
+    "rajo abierto (op)": 2843,
+    "planta de procesos (pp)": 361,
+    "acopio (sy)": 449,
+    "tranque de relaves (tsf)": 2040,
+    "botadero de estéril (wr)": 3637
+  },
+  "fraccion_pixeles": {
+    "otro": 0.8528017785561824,
+    "lixiviación en pilas (lh)": 0.01302794627797536,
+    "instalaciones (mf)": 0.0014636143291636148,
+    "rajo abierto (op)": 0.04781373545617504,
+    "planta de procesos (pp)": 0.0022001938819012088,
+    "acopio (sy)": 0.0012659919150603426,
+    "tranque de relaves (tsf)": 0.03432351157595836,
+    "botadero de estéril (wr)": 0.047103228007583604
+  }
+}

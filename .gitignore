@@ -22,6 +22,7 @@ reports/tables/**
 # Excepción: el conteo de clases por archivo de LAMES (3 KB). Decide qué parquet
 # bajar, y rehacerlo cuesta leer las máscaras de los 42 archivos.
 !reports/tables/conteo_lames.csv
+!reports/tables/conteo_subconjunto_*.json
 
 # ---- Comprimidos ----
 *.zip
