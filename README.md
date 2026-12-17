@@ -31,9 +31,10 @@ agente decide si responde o se abstiene. El experimento central del enunciado
 ## Datos
 
 - **LAMES** — [huggingface.co/datasets/maduschek/LAMES](https://huggingface.co/datasets/maduschek/LAMES).
-  Unos 254.000 parches RGB de 256×256 con máscara por píxel de 10 clases, en 42
-  archivos parquet (20,9 GB). La partición entrenamiento / prueba viene hecha por
-  faena: las 35 faenas más aisladas quedaron para prueba.
+  Unos 254.000 parches RGB de 256×256 (imágenes Mapbox de ~0,8 m/píxel, ver más abajo)
+  con máscara por píxel de 10 clases, en 42 archivos parquet (20,9 GB). La partición
+  viene hecha por imagen de origen: ninguna se repite entre entrenamiento, validación
+  y prueba.
 - **MineWasteCL_DB** (Silva et al., 2025) sería el dataset ideal, porque se centra
   en relaves, botaderos y lixiviación, pero el paper no trae enlace de descarga.
   Lo uso como contexto y para comparar resultados.
@@ -90,10 +91,43 @@ Ya juntando planta, acopio e instalaciones en una sola clase:
 Relaves queda con menos de 200 parches en validación y en prueba. Alcanza para medir,
 pero el intervalo de confianza de esa clase va a ser ancho.
 
-Pendiente para el EDA: al mirar los parches, la resolución parece bastante más fina que
-los 10 m/píxel de Sentinel-2 (se ven caminos y árboles sueltos). El README de LAMES
-nombra un `hires_tci_patch` además del de Sentinel-2, así que puede que estos parquet
-traigan la imagen de alta resolución. Hay que confirmarlo antes de escribir la ficha.
+### De dónde vienen las imágenes (revisado en el código de los autores)
+
+La ficha de Hugging Face habla de Sentinel-2, pero al mirar los parches se ven caminos
+y árboles sueltos, cosa imposible a 10 m/píxel. Revisé el repositorio de los autores
+([maduschek/mine-sector-detection](https://github.com/maduschek/mine-sector-detection)):
+
+- `extract_mapbox_files.py` lee las imágenes desde una carpeta llamada
+  `mapbox_mines_0.8m_RGB`, en formato `.jp2`. Son imágenes satelitales RGB de **Mapbox,
+  de unos 0,8 m/píxel**, así que cada parche cubre unos 200 × 200 m. Esto no es Sentinel-2.
+- Las máscaras salen de rasterizar `LSM_Chile_sectors_class.geojson`, los polígonos de
+  sectores mineros dibujados a mano, sobre cada imagen.
+- `crop-to-tiles.sh` recorta con `gdal_retile.py -ps 256 256 -overlap 128`. **Parches
+  vecinos comparten la mitad de los píxeles.** Lo comprobé: la mitad derecha de
+  `out001_01_01.png` es idéntica, píxel a píxel, a la mitad izquierda de `out001_01_02.png`.
+- Mapbox no informa la fecha de cada imagen. Es un mosaico, así que no hay fecha de
+  captura que poner en la ficha.
+
+Cada parche conserva el nombre del recorte, `outNNN_fila_columna.png`, donde `outNNN`
+es la imagen de origen. Con eso conté las imágenes de origen por partición leyendo solo
+los nombres (`scripts/03_faenas_por_particion.py`):
+
+| Partición | Imágenes de origen | Parches | En mi subconjunto |
+|---|---:|---:|---:|
+| entrenamiento | 38 | 168.510 | 14 |
+| validación | 14 | 41.591 | 8 |
+| prueba | 19 | 43.630 | 14 |
+
+**Ninguna imagen de origen aparece en dos particiones**, así que el solapamiento no
+cruza de entrenamiento a validación ni a prueba. Igual tiene dos consecuencias:
+
+- Dentro de una partición, los parches no son independientes. Cada píxel aparece en
+  hasta cuatro parches, y el número efectivo de ejemplos distintos es cerca de la cuarta
+  parte del total. Lo tengo que considerar en los intervalos de confianza y en el ítem
+  de duplicados del EDA.
+- En mi subconjunto de entrenamiento, una sola imagen (`out010`) aporta 12.482 de los
+  43.688 parches. Al muestrear hay que limitar los parches por imagen, o el modelo
+  aprende sobre todo esa faena.
 
 ### Banner
 
@@ -106,7 +140,8 @@ dibujo son convoluciones calculadas sobre uno de ellos.
 ```
 datos/lames/        parquet de LAMES (no versionados)
 notebooks/          00 = código inicial del profesor; los del trabajo van numerados
-scripts/            01 cuenta clases en parquet locales, 02 cuenta en los 42 sin bajarlos
+scripts/            01 cuenta clases en parquet locales, 02 en los 42 sin bajarlos,
+                    03 imágenes de origen por partición
 docs/               enunciado y referencias
 reports/            figuras y tablas generadas
 checkpoints/        pesos del modelo (no versionados)
