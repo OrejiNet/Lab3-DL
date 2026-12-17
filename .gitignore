@@ -50,3 +50,6 @@ desktop.ini
 .vscode/
 .idea/
 .respaldo/
+
+# ---- Borradores de correos (personales, no van al repo público) ----
+docs/correo_*
