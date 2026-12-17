@@ -1,0 +1,50 @@
+# ---- Datos de terceros ----
+# LAMES (Hugging Face, CC BY 4.0) pesa 20,9 GB en parquet. No se versiona:
+# se vuelve a bajar desde huggingface.co/datasets/maduschek/LAMES.
+datos/**
+!datos/.gitkeep
+*.parquet
+*.feather
+
+# ---- Pesos y checkpoints ----
+checkpoints/**
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# ---- Reportes generados ----
+reports/figures/**
+!reports/figures/.gitkeep
+reports/tables/**
+!reports/tables/.gitkeep
+# Excepción: el conteo de clases por archivo de LAMES (3 KB). Decide qué parquet
+# bajar, y rehacerlo cuesta leer las máscaras de los 42 archivos.
+!reports/tables/conteo_lames.csv
+
+# ---- Comprimidos ----
+*.zip
+*.gz
+*.7z
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---- Claves (el LLM por API va en variables de entorno, nunca en el repo) ----
+.env
+*.env
+
+# ---- SO / editores ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.respaldo/
