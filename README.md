@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="RelaveNet — agente de IA que revisa faenas mineras en imágenes satelitales" width="840">
+  <img src="assets/banner.png" alt="RelaveNet — clasificación de instalaciones mineras en 254 mil parches satelitales de Chile" width="840">
 </p>
 
 # Laboratorio 3 — Agente de IA con un modelo profundo propio (Opción C)
@@ -134,6 +134,7 @@ cruza de entrenamiento a validación ni a prueba. Igual tiene dos consecuencias:
 `assets/generar_banner.py` genera `assets/banner.png`. Los tres parches de relave
 (`assets/relave_*.png`) son de LAMES (CC BY 4.0) y los dos mapas de activación del
 dibujo son convoluciones calculadas sobre uno de ellos.
+La fuente es Space Grotesk (licencia OFL, `assets/fuentes/`).
 
 ## Estructura
 

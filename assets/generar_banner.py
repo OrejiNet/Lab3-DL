@@ -55,8 +55,25 @@ def _primera(*familias):
     return next((f for f in familias if f in hay), "DejaVu Sans")
 
 
-DISPLAY = _primera("Bahnschrift", "Segoe UI", "Arial")
+# Space Grotesk (OFL, assets/fuentes/) para todo el texto, en tres pesos; si no
+# está, cae a una de sistema. Cascadia queda solo para nombres de herramientas y
+# cifras, donde la monoespaciada aporta.
+def _grotesk(peso, respaldo="Bahnschrift"):
+    ruta = AQUI / "fuentes" / f"SpaceGrotesk-{peso}.ttf"
+    return ruta if ruta.exists() else _primera(respaldo, "Segoe UI", "Arial")
+
+
+TITULAR = _grotesk("Bold")
+DISPLAY = _grotesk("Medium")
+LIGERA = _grotesk("Regular")
 MONO = _primera("Cascadia Mono", "Consolas", "DejaVu Sans Mono")
+
+
+def _fp(familia, size):
+    """La familia puede ser un nombre de sistema o la ruta a un .ttf."""
+    if isinstance(familia, Path):
+        return FontProperties(fname=str(familia), size=size)
+    return FontProperties(family=familia, size=size)
 
 
 # --- texto con tracking (mismo método que el banner del Lab 2) --------------
@@ -82,21 +99,21 @@ def _avances(texto, fp, escala, ancho_espacio):
 
 def texto_tracking(ax, x, y, texto, size, familia, color, tracking=0.0,
                    ha="left", espacio=0.30, **kw):
-    fp = FontProperties(family=familia, size=size)
+    fp = _fp(familia, size)
     escala = DPI / 72.0
     av = _avances(texto, fp, escala, size * espacio * escala)
     total = sum(av) + tracking * (len(texto) - 1)
     cursor = x - (total if ha == "right" else (total / 2 if ha == "center" else 0))
     for ch, a in zip(texto, av):
         if ch != " ":
-            ax.text(cursor, y, ch, fontsize=size, family=familia, color=color,
+            ax.text(cursor, y, ch, fontproperties=fp, color=color,
                     ha="left", va="center", **kw)
         cursor += a + tracking
     return total
 
 
 def cuerpo_para_ancho(texto, familia, ancho_px, ref=100.0):
-    w = TextPath((0, 0), texto, prop=FontProperties(family=familia, size=ref)).get_extents().width
+    w = TextPath((0, 0), texto, prop=_fp(familia, ref)).get_extents().width
     return ref * ancho_px / (w * DPI / 72.0)
 
 
@@ -308,7 +325,7 @@ for i, (nom, p, col) in enumerate(clases):
                            alpha=0.4, zorder=21))
 tau_x = CX + 76 + 94 * 0.70
 ax.plot([tau_x, tau_x], [CY + 8, CY + CH - 26], color=ROSA, lw=1.2, ls=(0, (3, 2)), zorder=22)
-ax.text(tau_x + 4, CY + 9, "τ", fontsize=10, color=ROSA, family=DISPLAY, va="center", zorder=22)
+ax.text(tau_x + 4, CY + 9, "τ", fontproperties=_fp(MONO, 10), color=ROSA, va="center", zorder=22)
 
 # --- agentes sobre la Tierra (A2A) ------------------------------------------
 AG = {"METEORÓLOGO": (150, CIAN), "COORDINADOR": (352, CREMA), "ANALISTA": (560, AMARILLO)}
@@ -359,23 +376,24 @@ ax.scatter(polvo[:, 0], polvo[:, 1], s=rng.uniform(2, 7, 14), c=AMARILLO, alpha=
 # --- tipografía ------------------------------------------------------------
 TX, MD = W * 0.585, 56
 ANCHO = W - MD - TX
-TITULO = "RELAVENET"
-TRACK = 3.0
-cuerpo_tit = cuerpo_para_ancho(TITULO, DISPLAY, ANCHO - TRACK * (len(TITULO) - 1))
-texto_tracking(ax, TX, H * 0.775, TITULO, cuerpo_tit, DISPLAY, CREMA, tracking=TRACK, zorder=20)
+TITULO = "RelaveNet"
+TRACK = 0.5
+cuerpo_tit = cuerpo_para_ancho(TITULO, TITULAR, 0.94 * ANCHO - TRACK * (len(TITULO) - 1))
+texto_tracking(ax, TX - 4, H * 0.775, TITULO, cuerpo_tit, TITULAR, CREMA, tracking=TRACK, zorder=20)
 # subrayado iridiscente
 grad = np.linspace(0, 1, 256)[None, :]
 ax.imshow(grad, extent=[TX, TX + ANCHO, H * 0.665, H * 0.665 + 5], cmap=LinearSegmentedColormap.from_list(
     "barra", [CIAN, LILA, ROSA, AMARILLO]), aspect="auto", zorder=20)
 
-texto_tracking(ax, TX, H * 0.585, "UN AGENTE DE IA QUE REVISA FAENAS", 15, DISPLAY, CREMA,
-               tracking=1.6, zorder=20)
-texto_tracking(ax, TX, H * 0.528, "MINERAS EN IMÁGENES SATELITALES", 15, DISPLAY, CREMA,
-               tracking=1.6, zorder=20, alpha=0.62)
-texto_tracking(ax, TX, H * 0.471, "Y SABE CUÁNDO ABSTENERSE", 15, DISPLAY, CREMA,
-               tracking=1.6, zorder=20, alpha=0.62)
-texto_tracking(ax, TX, H * 0.385, "CNN · MCP · A2A · CALIBRACIÓN", 12.5, DISPLAY, AMARILLO,
-               tracking=2.4, zorder=20)
+# La bajada va en una sola pieza por línea, sin tracking: en minúsculas el
+# kerning propio de la fuente se ve mejor que el espaciado letra a letra.
+BAJADA = ("Clasificación de instalaciones mineras", "en 254 mil parches satelitales de Chile")
+cuerpo_baj = min(19.0, min(cuerpo_para_ancho(l, LIGERA, ANCHO) for l in BAJADA))
+for linea, y, alfa in zip(BAJADA, (H * 0.585, H * 0.525), (1.0, 0.62)):
+    ax.text(TX, y, linea, fontproperties=_fp(LIGERA, cuerpo_baj), color=CREMA, alpha=alfa,
+            ha="left", va="center", zorder=20)
+ax.text(TX, H * 0.435, "CNN CALIBRADA   ·   MCP   ·   A2A", fontproperties=_fp(DISPLAY, 12.5),
+        color=AMARILLO, ha="left", va="center", zorder=20)
 
 # muestras reales a la derecha: los otros dos tranques del dataset
 for k, (img, x) in enumerate(((relave_b, TX), (relave_c, TX + 104))):
