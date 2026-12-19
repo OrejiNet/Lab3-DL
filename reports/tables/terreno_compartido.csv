@@ -1,0 +1,5 @@
+imagen_a,particion_a,imagen_b,particion_b,coincidencias,escala,desplazamiento_col,desplazamiento_fila
+out005,test,out007,train,4000,1.0,0.0,0.0
+out046,validation,out058,train,2752,1.0,0.102,0.719
+out047,train,out059,train,2246,1.0,-1.022,-0.281
+out028,train,out029,test,246,1.0,0.0,0.0

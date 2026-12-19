@@ -13,7 +13,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 | Enunciado | Laboratorio 2, **Opción C — Agentes de IA** (`docs/enunciado_lab2.pdf`, sección 5) |
 | Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
-| Estado | 🚧 Datos bajados y revisados (13 parquet); falta la ficha del dataset y el EDA |
+| Estado | 🚧 Ficha del dataset y EDA listos (`notebooks/01_Datos_y_EDA.ipynb`); sigue el entrenamiento del modelo |
 
 ## El problema
 
@@ -23,15 +23,15 @@ aplicaron un modelo de segmentación sobre imágenes Sentinel-2 de la Región de
 Antofagasta y encontraron 141 botaderos y 112 pilas que no figuran en ningún
 registro (`docs/referencias/Silva_2025_MineWasteCL_IEEEAccess.pdf`).
 
-La idea es un agente que ayude a revisar imágenes satelitales de faenas: el modelo
-propio dice qué tipo de instalación ve en un parche y con qué confianza, y el
-agente decide si responde o se abstiene. El experimento central del enunciado
-(calibración, umbral de confianza y abstención) va justo sobre esa decisión.
+El proyecto desarrolla un agente que apoya la revisión de imágenes satelitales de
+faenas: el modelo propio indica qué tipo de instalación aparece en un parche y con qué
+confianza, y el agente decide si responde o se abstiene. El experimento central del enunciado
+(calibración, umbral de confianza y abstención) evalúa esa decisión.
 
 ## Qué se obtiene
 
-**Un asistente** al que se le pasa un parche de imagen de una faena y se le pregunta
-qué hay ahí. Por ejemplo:
+**Un asistente** que recibe un parche de imagen de una faena y responde preguntas sobre
+su contenido. Por ejemplo:
 
 - "¿Este parche es un botadero de estéril?" → *"Sí, es un botadero (confianza 0,91)."*
 - "¿Qué instalación aparece aquí?" → *"El modelo duda entre lixiviación y fondo (0,48).
@@ -40,26 +40,28 @@ qué hay ahí. Por ejemplo:
   coordinador le pregunta al analista si es un tranque y al meteorólogo cuánto viento
   viene, y junta las dos respuestas.
 
-Las cifras de los ejemplos son ilustrativas. El uso que tengo en mente es ayudar a
-armar el catastro que le falta al SERNAGEOMIN: revisar muchas imágenes, registrar lo
-que el modelo reconoce con seguridad y mandar a revisión humana lo dudoso.
+Las cifras de los ejemplos son ilustrativas. El uso previsto es apoyar la construcción
+del catastro que le falta al SERNAGEOMIN: revisar un gran número de imágenes, registrar lo
+que el modelo reconoce con seguridad y derivar a revisión humana los casos dudosos.
 
 **Una respuesta medida** a la pregunta de fondo: ¿un modelo calibrado que sabe
-abstenerse hace más confiable al agente? Para eso mido:
+abstenerse hace más confiable al agente? Para responderla se mide:
 
-- **El modelo:** F1 por clase en faenas que nunca vio, y qué tan honesta es su
-  confianza antes y después de calibrar (ECE y diagrama de confiabilidad).
-- **El agente:** en las 20 tareas comparo el LLM solo, el agente sin umbral, con
-  umbral sin calibrar y con umbral calibrado. Cuento aciertos, **errores entregados
+- **El modelo:** F1 por clase en faenas no vistas, y la correspondencia entre su
+  confianza y sus aciertos antes y después de calibrar (ECE y diagrama de confiabilidad).
+- **El agente:** en las 20 tareas se comparan el LLM solo, el agente sin umbral, con
+  umbral sin calibrar y con umbral calibrado. Se cuentan aciertos, **errores entregados
   con alta confianza** y abstenciones.
 - **El multiagente:** si repartir el trabajo entre analista y meteorólogo mejora algo,
   y cuánto cuesta en tiempo y tokens.
 
-Lo que espero poder escribir al final es algo como "con el umbral calibrado el agente
-baja de X a Y errores con alta confianza, a cambio de abstenerse en Z tareas". Ese
-intercambio entre equivocarse menos y responder menos es lo que evalúa el experimento.
+El resultado esperado tiene la forma "con el umbral calibrado el agente reduce de X a Y
+los errores con alta confianza, a cambio de abstenerse en Z tareas". El experimento evalúa
+ese intercambio entre cometer menos errores y responder menos.
 
 ## Datos
+
+Los términos mineros y técnicos se definen en [`docs/glosario.md`](docs/glosario.md).
 
 - **LAMES** — [huggingface.co/datasets/maduschek/LAMES](https://huggingface.co/datasets/maduschek/LAMES).
   Unos 254.000 parches RGB de 256×256 (imágenes Mapbox de ~0,8 m/píxel, ver más abajo)
@@ -68,16 +70,16 @@ intercambio entre equivocarse menos y responder menos es lo que evalúa el exper
   y prueba.
 - **MineWasteCL_DB** (Silva et al., 2025) sería el dataset ideal, porque se centra
   en relaves, botaderos y lixiviación, pero el paper no trae enlace de descarga.
-  Lo uso como contexto y para comparar resultados.
+  Se utiliza como contexto y para comparar resultados.
 
 Los parquet no se versionan (ver `.gitignore`). Se bajan a `datos/lames/`.
 
 ### Cuántos parches hay de cada clase
 
-Antes de bajar 20 GB conté la clase de cada parche leyendo solo las máscaras de los
-42 archivos (`scripts/02_conteo_remoto.py`, unos 25 MB de descarga). A cada parche le
-asigno la instalación que más píxeles ocupa, si cubre al menos el 5 % del parche; si
-no, queda como fondo. El detalle por archivo está en `reports/tables/conteo_lames.csv`.
+Antes de descargar los datos se contó la clase de cada parche leyendo solo las máscaras
+de los 42 archivos (`scripts/02_conteo_remoto.py`, unos 25 MB de descarga). En este conteo
+cada parche recibe la instalación que más píxeles ocupa, si cubre al menos el 5 %; en caso
+contrario, queda como fondo. El conjunto final usa una regla más estricta (ver más abajo). El detalle por archivo está en `reports/tables/conteo_lames.csv`.
 
 | Clase | Entrenamiento | Validación | Prueba |
 |---|---:|---:|---:|
@@ -90,75 +92,84 @@ no, queda como fondo. El detalle por archivo está en `reports/tables/conteo_lam
 | planta de procesos | 554 | 113 | 95 |
 | acopio | 422 | 171 | 62 |
 
-Lo que saco de esto:
+De la tabla se desprende:
 
-- Entre el 81 % y el 88 % de los parches es fondo, según la partición. Para entrenar hay que submuestrearlo, o el modelo
-  aprende a decir "fondo" siempre y acierta casi siempre.
-- Planta, acopio e instalaciones quedan muy flacas en prueba (95, 62 y 201). Las junto
-  en una sola clase, "instalaciones de faena", y el modelo queda con seis clases.
+- Entre el 81 % y el 88 % de los parches es fondo, según la partición. Para entrenar se submuestrea; de lo
+  contrario, un modelo que siempre predice "fondo" obtendría una exactitud alta.
+- Planta, acopio e instalaciones tienen pocos parches en prueba (95, 62 y 201). Se
+  agrupan en una sola clase, "instalaciones de faena", y el modelo queda con seis clases.
 - Las dos clases de sitio completo (`asm` y `lsm`) no aparecen como clase dominante en
   ningún parche.
 - Los archivos no están mezclados: `train-00016` a `00019` y `test-00004` son 100 % fondo
-  y otros se cargan a una sola clase (`train-00003` y `00015`, relaves). Por eso un
-  parquet suelto no representa la partición y hay que elegir qué archivos bajar.
-- Hay más lixiviación en validación que en entrenamiento (1.398 contra 1.154), cosa
-  rara para una partición. Lo dejo anotado para el EDA.
+  y otros concentran una sola clase (`train-00003` y `00015`, relaves). Por eso un
+  parquet suelto no representa la partición y los archivos deben seleccionarse.
+- Hay más lixiviación en validación que en entrenamiento (1.398 contra 1.154). Se explica
+  porque la partición es por faena y la lixiviación se concentra en pocas.
 
-### El subconjunto que bajé
+### Conjunto descargado
 
-Con la tabla de arriba elegí 13 archivos (6,6 GB) que cubren todas las clases:
-`train` 00, 03, 04, 12, 15, 23 y 24; `validation` 01 y 05; `test` 00, 02, 05 y 07.
-Ya juntando planta, acopio e instalaciones en una sola clase:
+Se descargaron 37 de los 42 archivos (18,5 GB). Los cinco restantes, `train` 16 a 19 y
+`test` 04, no contienen minería. Las clases de cada archivo por imagen de origen están en
+`reports/tables/clases_por_faena.csv` (`scripts/06_clases_por_faena.py`).
+
+Regla de etiquetado: la instalación debe cubrir al menos el 25 % del parche y representar al
+menos el 60 % de su superficie minera. Para que una faena grande no domine, se fija un tope de
+parches por faena y clase (`scripts/05_preparar_conjunto.py`).
 
 | Clase | Entrenamiento | Validación | Prueba |
 |---|---:|---:|---:|
-| fondo | 34.782 | 9.055 | 18.394 |
-| botadero de estéril | 3.038 | 1.368 | 1.768 |
-| rajo abierto | 2.539 | 345 | 708 |
-| tranque de relaves | 1.877 | 185 | 172 |
-| lixiviación en pilas | 771 | 688 | 501 |
-| instalaciones de faena | 681 | 242 | 272 |
+| botadero de estéril | 3.280 | 1.180 | 1.777 |
+| rajo abierto | 2.499 | 995 | 705 |
+| tranque de relaves | 1.172 | 567 | 178 |
+| lixiviación en pilas | 567 | 405 | 506 |
+| instalaciones de faena | 728 | 235 | 124 |
+| fondo | 3.207 | 986 | 1.616 |
+| **total** | **11.453** | **4.368** | **4.906** |
 
-Relaves queda con menos de 200 parches en validación y en prueba. Alcanza para medir,
-pero el intervalo de confianza de esa clase va a ser ancho.
+Otros 399 parches mixtos de prueba, sin una respuesta única, se reservan como casos borde para
+el agente. Lixiviación está en solo 8 faenas de entrenamiento, que son todas las que ofrece LAMES.
 
 ### De dónde vienen las imágenes (revisado en el código de los autores)
 
-La ficha de Hugging Face habla de Sentinel-2, pero al mirar los parches se ven caminos
-y árboles sueltos, cosa imposible a 10 m/píxel. Revisé el repositorio de los autores
+La ficha de Hugging Face habla de Sentinel-2, pero en los parches se distinguen
+caminos y árboles individuales, que no serían visibles a 10 m/píxel. Se revisó el repositorio de los autores
 ([maduschek/mine-sector-detection](https://github.com/maduschek/mine-sector-detection)):
 
 - `extract_mapbox_files.py` lee las imágenes desde una carpeta llamada
   `mapbox_mines_0.8m_RGB`, en formato `.jp2`. Son imágenes satelitales RGB de **Mapbox,
-  de unos 0,8 m/píxel**, así que cada parche cubre unos 200 × 200 m. Esto no es Sentinel-2.
+  de unos 0,8 m/píxel**, así que cada parche cubre unos 200 × 200 m. No corresponden a Sentinel-2.
 - Las máscaras salen de rasterizar `LSM_Chile_sectors_class.geojson`, los polígonos de
   sectores mineros dibujados a mano, sobre cada imagen.
 - `crop-to-tiles.sh` recorta con `gdal_retile.py -ps 256 256 -overlap 128`. **Parches
-  vecinos comparten la mitad de los píxeles.** Lo comprobé: la mitad derecha de
-  `out001_01_01.png` es idéntica, píxel a píxel, a la mitad izquierda de `out001_01_02.png`.
-- Mapbox no informa la fecha de cada imagen. Es un mosaico, así que no hay fecha de
-  captura que poner en la ficha.
+  vecinos comparten la mitad de los píxeles.** El notebook 01 lo comprueba en 500 pares.
+- Mapbox no informa la fecha de cada imagen. Es un mosaico, por lo que no se
+  dispone de fecha de captura.
 
 Cada parche conserva el nombre del recorte, `outNNN_fila_columna.png`, donde `outNNN`
-es la imagen de origen. Con eso conté las imágenes de origen por partición leyendo solo
-los nombres (`scripts/03_faenas_por_particion.py`):
+es la imagen de origen. Con esos nombres se contaron las imágenes de origen por
+partición (`scripts/03_faenas_por_particion.py`):
 
-| Partición | Imágenes de origen | Parches | En mi subconjunto |
+| Partición | Imágenes de origen | Parches | Utilizadas |
 |---|---:|---:|---:|
-| entrenamiento | 38 | 168.510 | 14 |
-| validación | 14 | 41.591 | 8 |
-| prueba | 19 | 43.630 | 14 |
+| entrenamiento | 38 | 168.510 | 35 |
+| validación | 14 | 41.591 | 13 |
+| prueba | 19 | 43.630 | 19 |
 
-**Ninguna imagen de origen aparece en dos particiones**, así que el solapamiento no
-cruza de entrenamiento a validación ni a prueba. Igual tiene dos consecuencias:
+Ningún nombre de imagen se repite entre particiones, pero **el terreno sí se repite**. Al
+comparar el contenido de las 71 imágenes (`scripts/07_terreno_compartido.py`) aparecen cuatro
+pares que muestran el mismo lugar:
 
-- Dentro de una partición, los parches no son independientes. Cada píxel aparece en
-  hasta cuatro parches, y el número efectivo de ejemplos distintos es cerca de la cuarta
-  parte del total. Lo tengo que considerar en los intervalos de confianza y en el ítem
-  de duplicados del EDA.
-- En mi subconjunto de entrenamiento, una sola imagen (`out010`) aporta 12.482 de los
-  43.688 parches. Al muestrear hay que limitar los parches por imagen, o el modelo
-  aprende sobre todo esa faena.
+| Imagen excluida | Repite a | Situación |
+|---|---|---|
+| `out007` (entrenamiento) | `out005` (prueba) | copia exacta |
+| `out028` (entrenamiento) | `out029` (prueba) | copia exacta |
+| `out046` (validación) | `out058` (entrenamiento) | desplazada menos de un parche |
+| `out059` (entrenamiento) | `out047` (entrenamiento) | desplazada un parche |
+
+Se excluye una imagen de cada par y el conjunto queda con 67 faenas. Dentro de una partición, los
+parches tampoco son independientes: cada píxel aparece en hasta cuatro parches, y el número efectivo de
+ejemplos distintos es cercano a la cuarta parte del total. Por eso los intervalos de
+confianza se calculan remuestreando faenas.
 
 ### Banner
 
@@ -173,8 +184,10 @@ La fuente es Space Grotesk (licencia OFL, `assets/fuentes/`).
 datos/lames/        parquet de LAMES (no versionados)
 notebooks/          00 = código inicial del profesor; los del trabajo van numerados
 scripts/            01 cuenta clases en parquet locales, 02 en los 42 sin bajarlos,
-                    03 imágenes de origen por partición
-docs/               enunciado y referencias
+                    03 imágenes de origen por partición, 04 índice de parches,
+                    05 conjunto etiquetado, 06 clases por faena en los 42 archivos,
+                    07 imágenes que muestran el mismo terreno
+docs/               enunciado, glosario y referencias
 reports/            figuras y tablas generadas
 checkpoints/        pesos del modelo (no versionados)
 ```

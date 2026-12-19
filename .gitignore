@@ -24,6 +24,8 @@ reports/tables/**
 !reports/tables/conteo_lames.csv
 !reports/tables/conteo_subconjunto_*.json
 !reports/tables/faenas_por_particion.csv
+!reports/tables/clases_por_faena.csv
+!reports/tables/terreno_compartido.csv
 
 # ---- Comprimidos ----
 *.zip
