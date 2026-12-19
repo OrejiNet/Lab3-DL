@@ -12,6 +12,9 @@ Uso:
     python -I scripts/02_conteo_remoto.py --salida reports/tables/conteo_lames.csv
 """
 
+# El prefijo numérico indica el orden de ejecución.
+# pylint: disable=invalid-name
+
 import argparse
 import csv
 import io
@@ -30,6 +33,7 @@ CLASES = ["otro", "asm", "lsm", "lh", "mf", "op", "pp", "sy", "tsf", "wr"]
 
 
 def clase_dominante(png, umbral):
+    """Clase con más píxeles en la máscara, o 0 si no alcanza el umbral."""
     m = np.array(Image.open(io.BytesIO(png)))
     if m.ndim == 3:
         m = m[..., 0]
@@ -41,6 +45,7 @@ def clase_dominante(png, umbral):
 
 
 def main():
+    """Cuenta la clase dominante de cada parche en los 42 archivos."""
     p = argparse.ArgumentParser()
     p.add_argument("--umbral", type=float, default=0.05)
     p.add_argument("--salida", type=Path, required=True)
@@ -70,7 +75,8 @@ def main():
     print(f"\nClase dominante por partición (umbral {args.umbral:.0%})")
     print(f"{'split':<12}{'total':>8}" + "".join(f"{c:>8}" for c in CLASES))
     for split, cuenta in por_split.items():
-        print(f"{split:<12}{sum(cuenta.values()):>8}" + "".join(f"{cuenta.get(k, 0):>8}" for k in range(len(CLASES))))
+        detalle = "".join(f"{cuenta.get(k, 0):>8}" for k in range(len(CLASES)))
+        print(f"{split:<12}{sum(cuenta.values()):>8}{detalle}")
 
 
 if __name__ == "__main__":

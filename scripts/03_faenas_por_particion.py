@@ -18,6 +18,9 @@ Uso:
     python -I scripts/03_faenas_por_particion.py --salida reports/tables/faenas_por_particion.csv
 """
 
+# El prefijo numérico indica el orden de ejecución.
+# pylint: disable=invalid-name
+
 import argparse
 import csv
 import io
@@ -52,13 +55,11 @@ def comprobar_solapamiento(ruta):
     return None
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--salida", type=Path, required=True)
-    p.add_argument("--local", type=Path, default=Path("datos/lames/train-00000-of-00027.parquet"),
-                   help="parquet bajado donde comprobar el solapamiento")
-    args = p.parse_args()
+def contar_parches():
+    """Cuenta los parches de cada imagen de origen leyendo solo los nombres.
 
+    Devuelve el conteo por partición y los nombres que no siguen el patrón.
+    """
     fs = fsspec.filesystem("http")
     parches = defaultdict(Counter)       # split -> imagen de origen -> parches
     raros = []
@@ -76,26 +77,44 @@ def main():
                 else:
                     raros.append((split, r))
             print(nombre, len(rutas), flush=True)
+    return parches, raros
 
+
+def imprimir(parches, raros):
+    """Resume las imágenes por partición y las que se repiten entre particiones."""
     print()
     for split, c in parches.items():
         print(f"{split:<11} {len(c):>4} imágenes de origen   {sum(c.values()):>7} parches   "
               f"mediana {int(np.median(list(c.values())))} parches por imagen")
-    conjuntos = {s: set(c) for s, c in parches.items()}
     for a, b in (("train", "validation"), ("train", "test"), ("validation", "test")):
-        comunes = sorted(conjuntos[a] & conjuntos[b])
+        comunes = sorted(set(parches[a]) & set(parches[b]))
         print(f"imágenes en {a} y {b}: {len(comunes)} {comunes[:10]}")
     if raros:
         print(f"nombres que no siguen el patrón: {len(raros)}, ej. {raros[:3]}")
 
-    args.salida.parent.mkdir(parents=True, exist_ok=True)
-    with args.salida.open("w", newline="", encoding="utf-8") as f:
+
+def guardar(parches, salida):
+    """Escribe el conteo en un CSV con una fila por imagen de origen."""
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    with salida.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["split", "imagen", "parches"])
         for split, c in parches.items():
             for img, k in sorted(c.items()):
                 w.writerow([split, img, k])
 
+
+def main():
+    """Cuenta imágenes de origen por partición y comprueba el solapamiento."""
+    p = argparse.ArgumentParser()
+    p.add_argument("--salida", type=Path, required=True)
+    p.add_argument("--local", type=Path, default=Path("datos/lames/train-00000-of-00027.parquet"),
+                   help="parquet bajado donde comprobar el solapamiento")
+    args = p.parse_args()
+
+    parches, raros = contar_parches()
+    imprimir(parches, raros)
+    guardar(parches, args.salida)
     if args.local.exists():
         r = comprobar_solapamiento(args.local)
         if r:

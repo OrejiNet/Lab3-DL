@@ -10,6 +10,9 @@ Uso:
     python -I scripts/01_contar_clases.py datos/lames/train-00000-of-00027.parquet
 """
 
+# El prefijo numérico indica el orden de ejecución.
+# pylint: disable=invalid-name
+
 import argparse
 import io
 import json
@@ -41,67 +44,86 @@ def decodificar(celda):
     return np.array(Image.open(io.BytesIO(datos)))
 
 
-def main():
+class Conteo:
+    """Acumula píxeles, presencia y clase dominante de las máscaras leídas."""
+
+    def __init__(self, umbral):
+        self.umbral = umbral
+        self.pixeles = Counter()
+        self.dominante = Counter()
+        self.presencia = Counter()
+        self.parches = 0
+
+    def agregar(self, mascara):
+        """Suma una máscara al conteo."""
+        if mascara.ndim == 3:  # máscara guardada en RGB: el valor de clase va repetido
+            mascara = mascara[..., 0]
+        valores, cuentas = np.unique(mascara, return_counts=True)
+        por_clase = dict(zip(valores.tolist(), cuentas.tolist()))
+        self.pixeles.update(por_clase)
+        mineras = {v: c for v, c in por_clase.items() if v != 0}
+        self.presencia.update(mineras.keys())
+        if mineras and max(mineras.values()) / mascara.size >= self.umbral:
+            self.dominante[max(mineras, key=mineras.get)] += 1
+        else:
+            self.dominante[0] += 1
+        self.parches += 1
+
+    def imprimir(self):
+        """Muestra la tabla de clases por pantalla."""
+        total = sum(self.pixeles.values())
+        print(f"\nParches: {self.parches}")
+        print(f"Clase dominante con umbral {self.umbral:.0%} de píxeles de instalación\n")
+        print(f"{'clase':<30}{'parches':>9}{'%':>7}{'con la clase':>14}{'% píxeles':>11}")
+        for v in sorted(set(self.pixeles) | set(self.dominante)):
+            print(f"{CLASES.get(v, f'valor {v}'):<30}{self.dominante[v]:>9}"
+                  f"{self.dominante[v] / self.parches:>7.1%}"
+                  f"{self.presencia[v] if v else '-':>14}{self.pixeles[v] / total:>11.2%}")
+
+    def resumen(self):
+        """Devuelve el conteo como diccionario, listo para guardar en JSON."""
+        total = sum(self.pixeles.values())
+
+        def nombrar(conteo):
+            return {CLASES.get(k, str(k)): v for k, v in sorted(conteo.items())}
+
+        return {
+            "parches": self.parches,
+            "umbral": self.umbral,
+            "dominante": nombrar(self.dominante),
+            "parches_con_clase": nombrar(self.presencia),
+            "fraccion_pixeles": nombrar({k: v / total for k, v in self.pixeles.items()}),
+        }
+
+
+def leer_argumentos():
+    """Define y lee los argumentos de la línea de comandos."""
     p = argparse.ArgumentParser()
     p.add_argument("parquets", nargs="+", type=Path)
     p.add_argument("--umbral", type=float, default=0.05,
                    help="fracción mínima de píxeles de instalación para no llamar 'otro' al parche")
     p.add_argument("--salida", type=Path, default=None, help="JSON con el resumen")
-    args = p.parse_args()
+    return p.parse_args()
 
-    pix = Counter()
-    dominante = Counter()
-    presencia = Counter()
-    n = 0
-    forma_img = forma_mask = None
+
+def main():
+    """Cuenta las clases de los parquet indicados y guarda el resumen."""
+    args = leer_argumentos()
+    conteo = Conteo(args.umbral)
     columnas = None
-
     for ruta in args.parquets:
         archivo = pq.ParquetFile(ruta)
         columnas = archivo.schema_arrow.names
         print(f"{ruta.name}: {archivo.metadata.num_rows} filas, columnas {columnas}", flush=True)
-        for lote in archivo.iter_batches(batch_size=256, columns=["image", "mask"]):
-            imgs = lote.column("image").to_pylist()
-            masks = lote.column("mask").to_pylist()
-            for celda_img, celda_mask in zip(imgs, masks):
-                m = decodificar(celda_mask)
-                if m.ndim == 3:  # máscara guardada en RGB: el valor de clase va repetido
-                    m = m[..., 0]
-                if forma_mask is None:
-                    forma_mask = m.shape
-                    forma_img = decodificar(celda_img).shape
-                valores, cuentas = np.unique(m, return_counts=True)
-                total = m.size
-                for v, c in zip(valores.tolist(), cuentas.tolist()):
-                    pix[v] += c
-                    if v != 0:
-                        presencia[v] += 1
-                fuera = {v: c for v, c in zip(valores.tolist(), cuentas.tolist()) if v != 0}
-                if fuera and max(fuera.values()) / total >= args.umbral:
-                    dominante[max(fuera, key=fuera.get)] += 1
-                else:
-                    dominante[0] += 1
-                n += 1
-
-    total_pix = sum(pix.values())
-    print(f"\nParches: {n}   imagen {forma_img}   máscara {forma_mask}")
-    print(f"Clase dominante con umbral {args.umbral:.0%} de píxeles de instalación\n")
-    print(f"{'clase':<30}{'parches':>9}{'%':>7}{'con la clase':>14}{'% píxeles':>11}")
-    for v in sorted(set(pix) | set(dominante)):
-        nombre = CLASES.get(v, f"valor {v}")
-        print(f"{nombre:<30}{dominante[v]:>9}{dominante[v] / n:>7.1%}"
-              f"{presencia[v] if v else '-':>14}{pix[v] / total_pix:>11.2%}")
+        for lote in archivo.iter_batches(batch_size=256, columns=["mask"]):
+            for celda in lote.column("mask").to_pylist():
+                conteo.agregar(decodificar(celda))
+    conteo.imprimir()
 
     if args.salida:
-        args.salida.write_text(json.dumps({
-            "parquets": [r.name for r in args.parquets],
-            "columnas": columnas,
-            "parches": n,
-            "umbral": args.umbral,
-            "dominante": {CLASES.get(k, str(k)): v for k, v in sorted(dominante.items())},
-            "parches_con_clase": {CLASES.get(k, str(k)): v for k, v in sorted(presencia.items())},
-            "fraccion_pixeles": {CLASES.get(k, str(k)): pix[k] / total_pix for k in sorted(pix)},
-        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        resumen = {"parquets": [r.name for r in args.parquets], "columnas": columnas,
+                   **conteo.resumen()}
+        args.salida.write_text(json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

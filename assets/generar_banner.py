@@ -18,6 +18,12 @@ color que resalta el agua turquesa del tranque), no texturas inventadas.
 
 Salida: banner.png (1200x627, el formato de portada de LinkedIn).
 """
+
+# Script de dibujo de una sola pasada: las coordenadas viven en el módulo y las
+# funciones reutilizan nombres cortos (x, y, w). Por eso se silencian estos avisos.
+# pylint: disable=redefined-outer-name,invalid-name,line-too-long,wrong-import-position
+# pylint: disable=import-outside-toplevel,too-many-arguments,too-many-positional-arguments
+# pylint: disable=too-many-locals
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +56,7 @@ TINTA = "#0E1230"
 
 
 def _primera(*familias):
+    """Primera familia tipográfica instalada, o DejaVu Sans."""
     import matplotlib.font_manager as fm
     hay = {f.name for f in fm.fontManager.ttflist}
     return next((f for f in familias if f in hay), "DejaVu Sans")
@@ -59,6 +66,7 @@ def _primera(*familias):
 # está, cae a una de sistema. Cascadia queda solo para nombres de herramientas y
 # cifras, donde la monoespaciada aporta.
 def _grotesk(peso, respaldo="Bahnschrift"):
+    """Ruta a Space Grotesk en el peso pedido, o una fuente del sistema."""
     ruta = AQUI / "fuentes" / f"SpaceGrotesk-{peso}.ttf"
     return ruta if ruta.exists() else _primera(respaldo, "Segoe UI", "Arial")
 
@@ -78,6 +86,7 @@ def _fp(familia, size):
 
 # --- texto con tracking (mismo método que el banner del Lab 2) --------------
 def _avances(texto, fp, escala, ancho_espacio):
+    """Ancho que ocupa cada letra, en píxeles."""
     av = [0.0] * len(texto)
     i = 0
     while i < len(texto):
@@ -99,6 +108,7 @@ def _avances(texto, fp, escala, ancho_espacio):
 
 def texto_tracking(ax, x, y, texto, size, familia, color, tracking=0.0,
                    ha="left", espacio=0.30, **kw):
+    """Dibuja texto letra a letra con espaciado propio y devuelve su ancho."""
     fp = _fp(familia, size)
     escala = DPI / 72.0
     av = _avances(texto, fp, escala, size * espacio * escala)
@@ -113,12 +123,14 @@ def texto_tracking(ax, x, y, texto, size, familia, color, tracking=0.0,
 
 
 def cuerpo_para_ancho(texto, familia, ancho_px, ref=100.0):
+    """Tamaño de letra con que el texto ocupa el ancho indicado."""
     w = TextPath((0, 0), texto, prop=_fp(familia, ref)).get_extents().width
     return ref * ancho_px / (w * DPI / 72.0)
 
 
 # --- datos reales --------------------------------------------------------------
 def cargar(nombre):
+    """Lee una imagen de assets como arreglo RGB entre 0 y 1."""
     return np.asarray(Image.open(AQUI / nombre).convert("RGB"), dtype=float) / 255.0
 
 
@@ -204,6 +216,7 @@ SX, SY, ROT = 134, 540, -18
 
 
 def rot(pts, ang, c):
+    """Rota puntos en torno a un centro, con el ángulo en grados."""
     a = np.deg2rad(ang)
     R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
     return (np.asarray(pts, float) - c) @ R.T + c
@@ -273,6 +286,7 @@ C0 = P0 + Q * LADO0 / 2 + B * LADO0 / 2
 
 
 def origen(s, w, h=None):
+    """Esquina de una capa ubicada a distancia s sobre el eje de la red."""
     h = w if h is None else h
     return C0 + D * s - Q * w / 2 - B * h / 2
 
@@ -333,6 +347,7 @@ pos = {n: np.array([x, sobre_tierra(x, 44)]) for n, (x, _) in AG.items()}
 
 
 def arco(p, q, alto, color, zorder=8, lw=1.4, alpha=0.9):
+    """Dibuja una curva con brillo entre dos puntos."""
     t = np.linspace(0, 1, 100)
     m = (p + q) / 2 + np.array([0, alto])
     curva = ((1 - t) ** 2)[:, None] * p + (2 * (1 - t) * t)[:, None] * m + (t ** 2)[:, None] * q
