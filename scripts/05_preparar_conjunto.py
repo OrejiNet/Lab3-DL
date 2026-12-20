@@ -46,6 +46,7 @@ REPETIDAS = {
     "out059": "out047",  # ambas en entrenamiento
 }
 
+# Columnas del índice que forman cada clase del modelo.
 GRUPOS = {
     "botadero": ["f_wr"],
     "rajo": ["f_op"],
@@ -53,6 +54,7 @@ GRUPOS = {
     "lixiviacion": ["f_lh"],
     "instalaciones": ["f_mf", "f_pp", "f_sy"],
 }
+# Mínimos para asignar una clase, máximo de relleno negro y brillo mínimo aceptado.
 COBERTURA_MIN, PUREZA_MIN, NEGRO_MAX, BRILLO_MIN = 0.25, 0.60, 0.05, 20
 TOPE = {"train": 200, "validation": 200, "test": 250}        # por imagen y clase minera
 TOPE_FONDO = {"train": 100, "validation": 80, "test": 100}  # por imagen
@@ -60,23 +62,32 @@ TOPE_MIXTO = 25                                              # por imagen, solo 
 
 
 def etiquetar(d):
-    """Agrega a cada parche su cobertura, pureza y clase según la regla."""
+    """Asigna una clase a cada parche según la regla de cobertura y pureza."""
+    # Fracción del parche que ocupa cada clase. Con axis=1, las operaciones siguientes recorren
+    # la fila completa de un parche.
     g = pd.DataFrame({k: d[c].sum(axis=1) for k, c in GRUPOS.items()})
     d = d.copy()
     d["mineria"] = g.sum(axis=1)
     d["cobertura"] = g.max(axis=1)
+    # Parte de lo minero que corresponde a la clase principal. clip evita dividir por cero.
     d["pureza"] = np.where(d["mineria"] > 0, d["cobertura"] / d["mineria"].clip(lower=1e-9), 0.0)
     clara = (d["cobertura"] >= COBERTURA_MIN) & (d["pureza"] >= PUREZA_MIN)
+    # np.where elige entre dos valores según una condición. Sin minería es "fondo"; si cumple la
+    # regla recibe el nombre de la clase principal (idxmax); en otro caso es "mixto".
     d["clase"] = np.where(d["mineria"] == 0, "fondo", np.where(clara, g.idxmax(axis=1), "mixto"))
     return d
 
 
 def muestrear(d):
-    """Aplica las exclusiones y el tope por imagen y clase."""
+    """Quita los parches excluidos y limita cuántos aporta cada imagen a cada clase."""
     brillo = d[["r", "g", "b"]].mean(axis=1)
     visible = (d["negro"] <= NEGRO_MAX) & (brillo >= BRILLO_MIN)
+    # El símbolo ~ significa "no". drop_duplicates conserva solo una copia de cada imagen
+    # idéntica.
     d = d[visible & ~d["imagen"].isin(REPETIDAS)].drop_duplicates("md5")
     partes = []
+    # Recorre cada combinación de partición, imagen y clase. El guion bajo es el nombre de la
+    # imagen, que no se utiliza.
     for (part, _, clase), g in d.groupby(["particion", "imagen", "clase"]):
         if clase == "mixto":
             if part != "test":
@@ -84,15 +95,18 @@ def muestrear(d):
             tope = TOPE_MIXTO
         else:
             tope = TOPE_FONDO[part] if clase == "fondo" else TOPE[part]
+        # Sortea hasta `tope` parches del grupo, o los toma todos si hay menos.
         partes.append(g.sample(min(tope, len(g)), random_state=SEMILLA))
     return pd.concat(partes).sort_values(["particion", "archivo", "idx"]).reset_index(drop=True)
 
 
 def extraer(sel):
-    """Guarda como PNG los parches elegidos y devuelve sus rutas."""
+    """Guarda como PNG los parches elegidos y entrega la ruta de cada uno."""
+    # Borra el conjunto anterior para que no queden imágenes de una versión antigua.
     if DESTINO.exists():
         shutil.rmtree(DESTINO)
     rutas = pd.Series(index=sel.index, dtype=object)
+    # Se agrupa por archivo para abrir cada parquet una sola vez.
     for archivo, g in sel.groupby("archivo"):
         parquet = pq.ParquetFile(RAIZ / "datos" / "lames" / archivo)
         tabla = parquet.read(columns=["image"]).column("image")
@@ -100,13 +114,15 @@ def extraer(sel):
             carpeta = DESTINO / fila["particion"] / fila["clase"]
             carpeta.mkdir(parents=True, exist_ok=True)
             ruta = carpeta / f"{fila['imagen']}_{fila['fila']:03d}_{fila['col']:03d}.png"
+            # La imagen ya está guardada como PNG dentro del parquet, por lo que se copian sus
+            # bytes sin volver a comprimirla.
             ruta.write_bytes(tabla[int(fila["idx"])].as_py()["bytes"])
             rutas[i] = ruta.relative_to(RAIZ).as_posix()
     return rutas
 
 
 def main():
-    """Arma el conjunto y guarda su manifiesto."""
+    """Construye el conjunto completo y guarda la lista de parches (manifiesto)."""
     d = etiquetar(pd.read_parquet(INDICE))
     sel = muestrear(d)
     sel["ruta"] = extraer(sel)
@@ -115,6 +131,7 @@ def main():
     MANIFIESTO.parent.mkdir(parents=True, exist_ok=True)
     sel[cols].round(4).to_csv(MANIFIESTO, index=False)
     print("antes del muestreo:\n", pd.crosstab(d["particion"], d["clase"]), "\n")
+    # crosstab cuenta los parches por partición y clase; margins agrega los totales.
     tabla = pd.crosstab(sel["particion"], sel["clase"], margins=True)
     print("conjunto:\n", tabla.to_string(), "\n")
     print("imágenes de origen por clase:\n",

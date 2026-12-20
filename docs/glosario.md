@@ -24,6 +24,7 @@ Definiciones de los términos según se usan en este trabajo.
 |---|---|
 | **Parche** | Recorte cuadrado de una imagen más grande. Aquí mide 256 × 256 píxeles, unos 200 × 200 m de terreno. Es la unidad que clasifica el modelo. |
 | **Resolución espacial** | Tamaño de terreno que cubre un píxel. En LAMES es de unos 0,8 m. |
+| **RMSE** | Raíz del error cuadrático medio. Diferencia típica entre dos imágenes, medida píxel por píxel en niveles de gris (de 0 a 255). |
 | **Máscara** | Imagen del mismo tamaño que el parche en la que cada píxel indica su clase. |
 | **Etiqueta** | Clase asignada a un parche. Se deriva de la máscara. |
 | **Cobertura** | Fracción del parche que ocupa una clase. Se exige al menos un 25 %. |
