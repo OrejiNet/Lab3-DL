@@ -10,7 +10,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 | | |
 |---|---|
 | Integrante | **Cristopher Angulo Ahumada** (trabajo individual) |
-| Enunciado | Laboratorio 2, **Opción C — Agentes de IA** (`docs/enunciado_lab2.pdf`, sección 5) |
+| Pauta | **Opción C — Agentes de IA**, del enunciado del Laboratorio 2 (`docs/enunciado_lab2.pdf`, sección 5) |
 | Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
 | Estado | 🚧 Ficha del dataset y EDA listos (`notebooks/01_Datos_y_EDA.ipynb`); sigue el entrenamiento del modelo |
