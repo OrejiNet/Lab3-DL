@@ -35,6 +35,7 @@ Definiciones de los términos según se usan en este trabajo.
 | **Fuga de información** | Presencia en entrenamiento de datos que también aparecen en la evaluación. Produce métricas mejores que las reales. |
 | **Desbalance de clases** | Diferencia marcada en la cantidad de ejemplos de cada clase. |
 | **Submuestreo** | Reducción de los ejemplos de una clase o faena para que no domine el conjunto. |
+| **Marca de agua** | Texto o logotipo superpuesto a una imagen para indicar su origen. |
 | **Hash MD5** | Huella de un archivo o imagen. Solo coincide cuando el contenido es idéntico. |
 | **Hash perceptual (pHash)** | Huella de 64 bits que resume el aspecto de una imagen. Dos imágenes parecidas tienen huellas con pocos bits distintos. |
 | **SIFT** | Algoritmo que ubica puntos reconocibles de una imagen y permite encontrarlos en otra, aunque esté desplazada. |

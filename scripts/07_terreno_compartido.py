@@ -100,7 +100,7 @@ def main():
                       "particion_b": particion[b], "coincidencias": n, "escala": escala,
                       "desplazamiento_col": dx, "desplazamiento_fila": dy})
     d = pd.DataFrame(filas).sort_values("coincidencias", ascending=False)
-    print(d.head(20).round(2).to_string(index=False))
+    print(d.head(6).round(2).to_string(index=False))
     d[d["coincidencias"] >= MIN_COINCIDENCIAS].round(3).to_csv(SALIDA, index=False)
     print(f"{len(d)} pares comparados -> {SALIDA}")
 
