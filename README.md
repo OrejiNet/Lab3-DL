@@ -13,7 +13,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 | Pauta | **Opción C — Agentes de IA**, del enunciado del Laboratorio 2 (`docs/enunciado_lab2.pdf`, sección 5) |
 | Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
-| Estado | 🚧 Listos: datos y EDA (01), modelo (02), experimento central (03), agente (04) y modelos del meteorólogo (05). En desarrollo: sistema multiagente (06), con la comparación y la extensión listas y las conclusiones pendientes |
+| Estado | ✅ Completo: datos y EDA (01), modelo (02), experimento central (03), agente (04), modelos del meteorólogo (05), sistema multiagente y extensión (06), y resumen y conclusiones (07) |
 
 ## El problema
 
@@ -36,8 +36,8 @@ confianza, y el agente decide si responde o se abstiene. El experimento central 
 
 La primera parte se ejecuta una sola vez y entrega el modelo calibrado. La segunda ocurre en cada
 consulta. El sistema multiagente, su comparación con un agente único y la extensión (un agente
-redactor de informes, construido con LangGraph) están en el notebook 06; las conclusiones
-están en desarrollo.
+redactor de informes, construido con LangGraph) están en el notebook 06. El notebook 07 reúne
+todos los resultados y las conclusiones.
 
 ## Qué se obtiene
 
@@ -66,9 +66,21 @@ abstenerse hace más confiable al agente? Para responderla se mide:
 - **El multiagente:** si repartir el trabajo entre analista y meteorólogo mejora algo,
   y cuánto cuesta en tiempo y tokens.
 
-El resultado esperado tiene la forma "con el umbral calibrado el agente reduce de X a Y
-los errores con alta confianza, a cambio de abstenerse en Z tareas". El experimento evalúa
-ese intercambio entre cometer menos errores y responder menos.
+## Resultados principales
+
+El detalle y las limitaciones están en el notebook 07.
+
+- **Abstenerse hace más confiable al agente, pero solo ante los errores en que el modelo duda.** Con el
+  umbral calibrado, los errores entregados bajan de 5 a 2 en las 20 tareas. En la partición de prueba, el
+  modelo responde el 45 % de los parches y se equivoca en el 14 % de ellos; sin umbral, se equivoca en el 32 %.
+- **El modelo propio es necesario.** El agente resuelve el 60 % de las tareas y el mismo LLM sin
+  herramientas, el 40 %.
+- **El clasificador es limitado.** Obtiene un F1 macro de 0,57 en faenas nuevas. Es confiable para fondo y
+  lixiviación en pilas, y todavía no sirve para detectar tranques de relaves.
+- **Repartir el trabajo entre agentes no mejoró el resultado.** El sistema multiagente gasta 37 % más tokens
+  y tarda 1,7 veces más que un agente único con las mismas herramientas.
+- **Verificar con código sí ayudó.** Los informes que cumplen los seis criterios de calidad pasaron de 13 a
+  22 de 22.
 
 ## Datos
 
@@ -193,7 +205,7 @@ La fuente es Space Grotesk (licencia OFL, `assets/fuentes/`).
 
 ```
 notebooks/          01 datos y EDA, 02 modelo, 03 experimento central, 04 agente,
-                    05 meteorólogo, 06 multiagente (en desarrollo);
+                    05 meteorólogo, 06 multiagente, 07 resumen y conclusiones;
                     00 = código inicial del profesor
 scripts/            servidor_mcp.py: servidor de herramientas del agente
                     agente_analista.py y agente_meteorologico.py: especialistas A2A
