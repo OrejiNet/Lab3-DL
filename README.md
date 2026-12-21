@@ -13,7 +13,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 | Pauta | **Opción C — Agentes de IA**, del enunciado del Laboratorio 2 (`docs/enunciado_lab2.pdf`, sección 5) |
 | Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
-| Estado | 🚧 Ficha del dataset y EDA listos (`notebooks/01_Datos_y_EDA.ipynb`); modelo en desarrollo (`notebooks/02_Modelo.ipynb`) |
+| Estado | 🚧 Listos: datos y EDA (01), modelo (02), experimento central (03), agente (04) y modelos del meteorólogo (05). Pendiente: sistema multiagente |
 
 ## El problema
 
@@ -27,6 +27,15 @@ El proyecto desarrolla un agente que apoya la revisión de imágenes satelitales
 faenas: el modelo propio indica qué tipo de instalación aparece en un parche y con qué
 confianza, y el agente decide si responde o se abstiene. El experimento central del enunciado
 (calibración, umbral de confianza y abstención) evalúa esa decisión.
+
+## Arquitectura
+
+<p align="center">
+  <img src="assets/arquitectura.png" alt="Arriba, preparación del modelo: imágenes de LAMES, conjunto propio, ResNet-18, calibración y umbral. Abajo, uso del asistente: la persona consulta al coordinador, que reparte el trabajo entre el analista y el meteorólogo, cada uno con su modelo" width="900">
+</p>
+
+La primera parte se ejecuta una sola vez y entrega el modelo calibrado. La segunda ocurre en cada
+consulta. El coordinador y la comunicación A2A corresponden a la Parte 2, todavía en desarrollo.
 
 ## Qué se obtiene
 
