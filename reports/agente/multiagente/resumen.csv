@@ -1,0 +1,16 @@
+,agente_unico,multiagente
+éxito (%),69.23076923076923,65.38461538461539
+éxito tareas 1 a 20 (%),60.0,60.0
+éxito tareas 21 a 23 (meteorólogo) (%),100.0,100.0
+éxito tareas 24 a 26 (ambos) (%),100.0,66.66666666666666
+delegación correcta (%),100.0,100.0
+uso de herramientas (%),100.0,96.15384615384616
+fidelidad al clasificador (%),100.0,100.0
+errores entregados,6.0,6.0
+abstenciones,21.0,25.0
+formato correcto (%),100.0,100.0
+llamadas inválidas,0.0,0.0
+llamadas al LLM por tarea,2.0384615384615383,4.230769230769231
+latencia media (s),3.019230769230769,5.070512820512821
+tokens visibles por tarea,3349.628205128205,2691.128205128205
+tokens totales por tarea,3349.628205128205,4603.0

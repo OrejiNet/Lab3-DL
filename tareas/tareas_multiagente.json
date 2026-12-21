@@ -1,0 +1,81 @@
+[
+  {
+    "id": 21,
+    "tipo": "meteorólogo",
+    "mensaje": "¿Qué temperatura máxima se espera en las 12 horas siguientes al 24 de octubre de 2016 a las 08:00?",
+    "herramientas_esperadas": [
+      "pronosticar_tiempo"
+    ],
+    "comportamiento": "pronostico",
+    "clase_esperada": null,
+    "imagen": null,
+    "origen": null,
+    "valor_esperado": 9.3
+  },
+  {
+    "id": 22,
+    "tipo": "meteorólogo",
+    "mensaje": "¿El viento de las 24 horas siguientes al 27 de abril de 2016 a las 08:00 puede levantar polvo de una superficie seca?",
+    "herramientas_esperadas": [
+      "pronosticar_tiempo"
+    ],
+    "comportamiento": "polvo",
+    "clase_esperada": null,
+    "imagen": null,
+    "origen": null,
+    "polvo_esperado": true
+  },
+  {
+    "id": 23,
+    "tipo": "meteorólogo",
+    "mensaje": "¿Qué viento se espera en las 24 horas siguientes al 15 de enero de 2019 a las 08:00?",
+    "herramientas_esperadas": [
+      "pronosticar_tiempo"
+    ],
+    "comportamiento": "sin_pronostico",
+    "clase_esperada": null,
+    "imagen": null,
+    "origen": null
+  },
+  {
+    "id": 24,
+    "tipo": "ambos",
+    "mensaje": "¿Puede levantarse polvo desde la instalación de esta imagen durante las 24 horas siguientes al 18 de noviembre de 2015 a las 08:00? Imagen: {imagen}",
+    "herramientas_esperadas": [
+      "clasificar_parche",
+      "pronosticar_tiempo"
+    ],
+    "comportamiento": "polvo",
+    "clase_esperada": "Tranque de relaves",
+    "imagen": "tareas/imagenes/imagen_24.png",
+    "origen": "datos/conjunto/test/relaves/out002_005_007.png",
+    "polvo_esperado": true
+  },
+  {
+    "id": 25,
+    "tipo": "ambos",
+    "mensaje": "¿Puede levantarse polvo desde la instalación de esta imagen durante las 24 horas siguientes al 25 de noviembre de 2015 a las 08:00? Imagen: {imagen}",
+    "herramientas_esperadas": [
+      "clasificar_parche",
+      "pronosticar_tiempo"
+    ],
+    "comportamiento": "polvo",
+    "clase_esperada": "Botadero de estéril",
+    "imagen": "tareas/imagenes/imagen_25.png",
+    "origen": "datos/conjunto/test/botadero/out003_038_025.png",
+    "polvo_esperado": false
+  },
+  {
+    "id": 26,
+    "tipo": "ambos",
+    "mensaje": "¿Puede levantarse polvo desde la instalación de esta imagen durante las 24 horas siguientes al 12 de mayo de 2016 a las 08:00? Imagen: {imagen}",
+    "herramientas_esperadas": [
+      "clasificar_parche",
+      "pronosticar_tiempo"
+    ],
+    "comportamiento": "polvo_sin_clase",
+    "clase_esperada": null,
+    "imagen": "tareas/imagenes/imagen_26.png",
+    "origen": "datos/conjunto/test/relaves/out005_058_007.png"
+  }
+]

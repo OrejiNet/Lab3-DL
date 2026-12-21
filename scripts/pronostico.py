@@ -57,9 +57,9 @@ def cargar_modelos():
 MODELOS = cargar_modelos()
 
 
-def pronosticar_serie(historia):
+def pronosticar_serie(historia, metodo=METODO):
     """Pronostica las 24 horas siguientes a la historia, que contiene las 72 horas anteriores."""
-    if METODO == "estacional":
+    if metodo == "estacional":
         # Línea base del código inicial: repite el último día observado.
         return {variable: historia[variable].to_numpy()[-24:] for variable in MODELOS}
     # Se aplica la misma estandarización del entrenamiento y luego se deshace en el resultado.

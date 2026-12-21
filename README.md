@@ -13,7 +13,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 | Pauta | **Opción C — Agentes de IA**, del enunciado del Laboratorio 2 (`docs/enunciado_lab2.pdf`, sección 5) |
 | Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
-| Estado | 🚧 Listos: datos y EDA (01), modelo (02), experimento central (03), agente (04) y modelos del meteorólogo (05). En desarrollo: sistema multiagente (06) |
+| Estado | 🚧 Listos: datos y EDA (01), modelo (02), experimento central (03), agente (04) y modelos del meteorólogo (05). En desarrollo: sistema multiagente (06), con la comparación lista y la extensión pendiente |
 
 ## El problema
 
@@ -35,8 +35,8 @@ confianza, y el agente decide si responde o se abstiene. El experimento central 
 </p>
 
 La primera parte se ejecuta una sola vez y entrega el modelo calibrado. La segunda ocurre en cada
-consulta. El coordinador y los dos especialistas ya funcionan (notebook 06); su evaluación con tareas
-está en desarrollo.
+consulta. El sistema multiagente y su comparación con un agente único están en el
+notebook 06; la extensión y las conclusiones están en desarrollo.
 
 ## Qué se obtiene
 
@@ -198,6 +198,7 @@ scripts/            servidor_mcp.py: servidor de herramientas del agente
                     agente_analista.py y agente_meteorologico.py: especialistas A2A
                     pronostico.py: herramienta del meteorólogo
                     agentes.py: funciones comunes de los agentes
+                    evaluacion.py: puntuación automática de las tareas
                     parches.py: lectura y transformación de los parches
                     01 cuenta clases en parquet locales, 02 en los 42 sin bajarlos,
                     03 imágenes de origen por partición, 04 índice de parches,
@@ -205,7 +206,7 @@ scripts/            servidor_mcp.py: servidor de herramientas del agente
                     07 imágenes que muestran el mismo terreno
 artefactos/         modelo del analista (los pesos no se versionan), su temperatura y
                     su umbral; modelos del meteorólogo
-tareas/             las 20 tareas del agente y sus imágenes
+tareas/             las 20 tareas del agente, las 6 del multiagente y sus imágenes
 reports/            tablas generadas; en reports/agente, resultados y trazas del agente
 docs/               enunciado, glosario y referencias
 assets/             banner, diagrama y los scripts que los generan

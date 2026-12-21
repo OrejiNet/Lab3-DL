@@ -1,0 +1,6 @@
+repeticion,id,tipo,exito,error_entregado,abstencion,clase_respondida,polvo_respondido,fiel,formato_ok,delegacion_ok,herramientas_ok,usados,llamadas_invalidas,llamadas_llm,tokens_propios,tokens_especialistas,latencia
+1,21,meteorólogo,False,False,False,,False,,True,True,True,meteorologo,0,4,2300,1602,11.2
+1,22,meteorólogo,True,False,False,,True,,True,True,True,meteorologo,0,4,2851,1606,6.2
+1,24,ambos,True,False,False,Tranque de relaves,True,True,True,True,True,"analista,meteorologo",0,6,3144,3302,7.9
+1,25,ambos,True,False,False,Botadero de estéril,False,True,True,True,True,"analista,meteorologo",0,6,2809,3264,6.7
+1,26,ambos,False,False,True,,True,True,True,True,True,"analista,meteorologo",0,6,3218,3287,8.4
