@@ -45,9 +45,9 @@ todos los resultados y las conclusiones.
 su contenido. Por ejemplo:
 
 - "¿Este parche es un botadero de estéril?" → *"Sí, es un botadero (confianza 0,91)."*
-- "¿Qué instalación aparece aquí?" → *"El modelo duda entre lixiviación y fondo (0,48).
-  Prefiero no clasificarlo; conviene revisarlo a mano."*
-- "Mañana se esperan ráfagas fuertes, ¿este tranque puede levantar polvo?" → el
+- "¿Qué instalación aparece aquí?" → *"No se puede determinar: la confianza es
+  insuficiente (0,48). Conviene que una persona revise el parche."*
+- "¿Puede levantarse polvo desde esta instalación en las próximas 24 horas?" → el
   coordinador le pregunta al analista si es un tranque y al meteorólogo cuánto viento
   viene, y junta las dos respuestas.
 
