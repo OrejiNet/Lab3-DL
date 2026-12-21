@@ -13,7 +13,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 | Pauta | **Opción C — Agentes de IA**, del enunciado del Laboratorio 2 (`docs/enunciado_lab2.pdf`, sección 5) |
 | Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
-| Estado | 🚧 Listos: datos y EDA (01), modelo (02), experimento central (03), agente (04) y modelos del meteorólogo (05). Pendiente: sistema multiagente |
+| Estado | 🚧 Listos: datos y EDA (01), modelo (02), experimento central (03), agente (04) y modelos del meteorólogo (05). En desarrollo: sistema multiagente (06) |
 
 ## El problema
 
@@ -35,7 +35,8 @@ confianza, y el agente decide si responde o se abstiene. El experimento central 
 </p>
 
 La primera parte se ejecuta una sola vez y entrega el modelo calibrado. La segunda ocurre en cada
-consulta. El coordinador y la comunicación A2A corresponden a la Parte 2, todavía en desarrollo.
+consulta. El coordinador y los dos especialistas ya funcionan (notebook 06); su evaluación con tareas
+está en desarrollo.
 
 ## Qué se obtiene
 
@@ -191,8 +192,12 @@ La fuente es Space Grotesk (licencia OFL, `assets/fuentes/`).
 
 ```
 notebooks/          01 datos y EDA, 02 modelo, 03 experimento central, 04 agente,
-                    05 meteorólogo; 00 = código inicial del profesor
+                    05 meteorólogo, 06 multiagente (en desarrollo);
+                    00 = código inicial del profesor
 scripts/            servidor_mcp.py: servidor de herramientas del agente
+                    agente_analista.py y agente_meteorologico.py: especialistas A2A
+                    pronostico.py: herramienta del meteorólogo
+                    agentes.py: funciones comunes de los agentes
                     parches.py: lectura y transformación de los parches
                     01 cuenta clases en parquet locales, 02 en los 42 sin bajarlos,
                     03 imágenes de origen por partición, 04 índice de parches,

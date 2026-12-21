@@ -104,6 +104,8 @@ Definiciones de los términos según se usan en este trabajo.
 | **Herramienta** | Función que el agente puede ejecutar. Una de ellas es el clasificador de parches. |
 | **MCP** | *Model Context Protocol*. Protocolo que permite a un agente descubrir y usar herramientas de un servidor. |
 | **A2A** | *Agent2Agent*. Protocolo de comunicación entre agentes. |
+| **Agent Card** | Documento que publica cada agente A2A con su nombre, su descripción, sus habilidades y su dirección. Otro agente la lee para decidir si le delega una tarea. |
+| **Coordinador** | Agente que recibe la consulta, decide a qué especialista delegarla y combina las respuestas. |
 | **Sistema multiagente** | Conjunto de agentes especializados. Aquí, un coordinador delega en un analista de imágenes y en un meteorólogo. |
 | **Traza** | Registro de los pasos del agente: llamadas a herramientas, argumentos y resultados. |
 | **Línea base** | Referencia simple contra la cual se compara. Para el agente, es el mismo LLM sin herramientas. |
