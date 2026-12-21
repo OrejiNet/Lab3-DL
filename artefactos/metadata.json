@@ -19,8 +19,8 @@
     0.224,
     0.225
   ],
-  "temperature": 1.0,
-  "tau": null,
+  "temperature": 1.1467,
+  "tau": 0.71,
   "nombres": [
     "Botadero de estéril",
     "Rajo abierto",
@@ -49,6 +49,13 @@
       "perdida": 0.8835,
       "exactitud": 0.679,
       "f1_macro": 0.5669
+    }
+  },
+  "calibracion": {
+    "riesgo_objetivo": 0.15,
+    "ece_validacion": {
+      "sin calibrar": 0.038,
+      "calibrado": 0.0205
     }
   }
 }
