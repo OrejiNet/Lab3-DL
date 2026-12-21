@@ -137,7 +137,8 @@ def clasificar_parche(ruta_imagen: str) -> dict:
                 "mensaje": "La confianza del modelo no alcanza el umbral: no se entrega una clase "
                            "y el parche debe ser revisado por una persona."}
     return {"abstencion": False, "clase": NOMBRES[orden[0]], "confianza": round(confianza, 3),
-            "tres_mas_probables": [{"clase": NOMBRES[i], "probabilidad": round(float(probabilidades[i]), 3)}
+            "tres_mas_probables": [{"clase": NOMBRES[i],
+                                    "probabilidad": round(float(probabilidades[i]), 3)}
                                    for i in orden],
             "umbral": UMBRAL}
 
@@ -157,7 +158,8 @@ def info_instalacion(instalacion: str) -> dict:
         if palabra in SINONIMOS:
             nombre = SINONIMOS[palabra]
             return {"instalacion": nombre, **FICHAS[nombre]}
-    return {"error": f"Instalación desconocida: {instalacion}", "instalaciones_validas": list(FICHAS)}
+    return {"error": f"Instalación desconocida: {instalacion}",
+            "instalaciones_validas": list(FICHAS)}
 
 
 if __name__ == "__main__":
