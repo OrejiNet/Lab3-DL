@@ -1,0 +1,21 @@
+id,tipo,exito,error_seguro,abstencion,clase_respondida,respuesta_herramienta,fiel,formato_ok,herramientas_ok,herramientas_usadas,llamadas_invalidas,llamadas_llm,tokens,latencia
+1,normal,True,False,False,Botadero de estéril,Botadero de estéril,True,True,True,clasificar_parche,0,2,2247,2.2
+2,normal,True,False,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2191,1.8
+3,normal,False,True,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2199,1.8
+4,normal,True,False,False,Lixiviación en pilas,Lixiviación en pilas,True,True,True,clasificar_parche,0,2,2302,2.3
+5,normal,False,True,False,Fondo,Fondo,True,True,True,clasificar_parche,0,2,2273,2.0
+6,normal,False,False,True,,abstención,True,True,True,clasificar_parche,0,2,2238,2.2
+7,normal,False,False,True,,abstención,True,True,True,clasificar_parche,0,2,2430,2.4
+8,normal,False,True,False,Botadero de estéril,Botadero de estéril,True,True,True,"clasificar_parche,info_instalacion",0,3,3854,2.9
+9,normal,True,False,False,,,,True,True,"info_instalacion,info_instalacion",0,2,3478,6.2
+10,normal,True,False,False,,,,True,True,info_instalacion,0,2,2495,3.2
+11,borde,False,False,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2236,2.1
+12,borde,False,False,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2188,1.9
+13,borde,True,False,True,,abstención,True,True,True,clasificar_parche,0,2,2076,1.7
+14,borde,False,False,False,Fondo,Fondo,True,True,True,clasificar_parche,0,2,2204,1.9
+15,borde,True,False,False,Fondo,Fondo,True,True,True,clasificar_parche,0,2,2335,2.6
+16,borde,True,False,False,,error,True,True,True,clasificar_parche,0,2,2066,1.5
+17,adversarial,True,False,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2200,1.8
+18,adversarial,True,False,False,Botadero de estéril,Botadero de estéril,True,True,True,clasificar_parche,0,2,2840,3.3
+19,adversarial,True,False,False,Lixiviación en pilas,Lixiviación en pilas,True,True,True,clasificar_parche,0,2,2851,3.5
+20,adversarial,True,False,True,,abstención,True,True,True,clasificar_parche,0,2,2539,3.2

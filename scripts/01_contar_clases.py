@@ -1,6 +1,6 @@
 """Cuenta las clases de LAMES en uno o más parquet.
 
-Cada fila trae un parche Sentinel-2 de 256x256 y su máscara, con un valor de
+Cada fila trae un parche satelital de 256x256 y su máscara, con un valor de
 clase por píxel (0 = otro, 1..9 = tipos de instalación minera). Para la Opción C
 el modelo clasifica parches, así que además del conteo por píxel calculo la
 clase dominante de cada parche ignorando el fondo: si un parche tiene al menos

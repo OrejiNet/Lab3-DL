@@ -1,7 +1,7 @@
 """Servidor MCP de RelaveNet: expone el modelo propio y una base de fichas como herramientas.
 
 Herramientas:
-  - clasificar_parche : clasifica un parche Sentinel-2 con el modelo propio (ResNet-18).
+  - clasificar_parche : clasifica un parche satelital con el modelo propio (ResNet-18).
   - info_instalacion  : entrega la ficha de un tipo de instalación minera.
 
 Se configura con variables de entorno, para lanzar cada configuración del experimento sin
@@ -115,7 +115,7 @@ def normalizar(texto):
 
 @mcp.tool()
 def clasificar_parche(ruta_imagen: str) -> dict:
-    """Clasifica el tipo de instalación minera que aparece en un parche satelital Sentinel-2.
+    """Clasifica el tipo de instalación minera que aparece en un parche satelital.
 
     Recibe la ruta completa de un archivo de imagen local. Devuelve la clase más probable, su
     confianza entre 0 y 1 y las tres clases más probables. Si la confianza no alcanza el umbral
