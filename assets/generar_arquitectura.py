@@ -143,7 +143,8 @@ def dibujar_uso(ax):
     flecha(ax, [(974, 767), (1081, 767)], doble=True)
     flecha(ax, [(1305, 354), (1305, 486)], "Modelo entrenado, T y τ", (1190, 402))
     texto(ax, 40, 877, "A2A: protocolo con que los agentes conversan entre sí.     "
-          "MCP: protocolo con que un agente usa herramientas.     LLM: modelo de lenguaje (Gemma 4).")
+          "MCP: protocolo con que un agente usa herramientas.     "
+          "LLM: modelo de lenguaje (Gemma 4).")
 
 
 def main():
