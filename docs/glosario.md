@@ -106,7 +106,11 @@ Definiciones de los términos según se usan en este trabajo.
 | **A2A** | *Agent2Agent*. Protocolo de comunicación entre agentes. |
 | **Agent Card** | Documento que publica cada agente A2A con su nombre, su descripción, sus habilidades y su dirección. Otro agente la lee para decidir si le delega una tarea. |
 | **Coordinador** | Agente que recibe la consulta, decide a qué especialista delegarla y combina las respuestas. |
-| **Sistema multiagente** | Conjunto de agentes especializados. Aquí, un coordinador delega en un analista de imágenes y en un meteorólogo. |
+| **Sistema multiagente** | Conjunto de agentes especializados. Aquí, un coordinador delega en un analista de imágenes, un meteorólogo y un redactor de informes. |
+| **ADK** | *Agent Development Kit*, de Google. Biblioteca con que se construyen el coordinador, el analista y el meteorólogo. El LLM decide en cada momento qué hacer. |
+| **LangGraph** | Biblioteca con que se construye el redactor. El programador define los pasos del agente y su orden, y el LLM interviene solo en algunos. |
+| **Grafo** | Conjunto de pasos unidos por conexiones que indican cuál sigue. Una conexión puede depender de una condición; por ejemplo, volver a redactar si hay errores. |
+| **Verificador** | Paso del redactor que compara el informe con los datos recibidos. Es código común: no usa un LLM. |
 | **Traza** | Registro de los pasos del agente: llamadas a herramientas, argumentos y resultados. |
 | **Línea base** | Referencia simple contra la cual se compara. Para el agente, es el mismo LLM sin herramientas. |
 | **Caso borde** | Tarea en el límite de lo que el sistema puede resolver. |

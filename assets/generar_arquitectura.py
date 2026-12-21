@@ -20,7 +20,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 from PIL import Image
 
 AQUI = Path(__file__).parent
-ANCHO, ALTO = 1500, 930
+ANCHO, ALTO = 1500, 1065
 AZUL, AZUL_CLARO, AZUL_OSCURO = "#257de0", "#e6f0fc", "#0f4a96"
 TINTA, GRIS_TEXTO, GRIS, FONDO = "#191919", "#5c5c5c", "#c9ced6", "#f5f6f8"
 
@@ -116,7 +116,7 @@ def dibujar_preparacion(ax):
 
 def dibujar_uso(ax):
     """Franja inferior: la persona, los agentes y sus herramientas."""
-    ax.add_patch(Rectangle((20, 430), ANCHO - 40, 480, facecolor=FONDO))
+    ax.add_patch(Rectangle((20, 430), ANCHO - 40, 615, facecolor=FONDO))
     texto(ax, 40, 462, "2. Uso del asistente", 16, "Bold", color=TINTA)
     texto(ax, 268, 463, "en cada consulta", 12)
     caja(ax, (40, 601, 225, 128), "Persona",
@@ -135,13 +135,19 @@ def dibujar_uso(ax):
     texto(ax, 1103, 640, "Descripción y riesgos de cada instalación")
     caja(ax, (1085, 713, 375, 108), "Modelo de pronóstico",
          "Dos redes recurrentes: temperatura y\nviento, entrenadas con Jena Climate")
+    caja(ax, (715, 863, 255, 108), "Redactor",
+         "Un LLM que escribe el\ninforme, si se solicita", AZUL, AZUL_CLARO)
+    caja(ax, (1085, 863, 375, 108), "Verificación con código",
+         "Compara el informe con los datos y pide\ncorregirlo si encuentra errores")
     flecha(ax, [(269, 665), (341, 665)], doble=True)
     flecha(ax, [(604, 645), (657, 645), (657, 567), (711, 567)], "A2A", (684, 551), True)
     flecha(ax, [(604, 685), (657, 685), (657, 767), (711, 767)], "A2A", (684, 751), True)
     flecha(ax, [(974, 567), (1081, 567)], "MCP", (1027, 551), True)
     flecha(ax, [(974, 767), (1081, 767)], doble=True)
+    flecha(ax, [(472, 733), (472, 917), (711, 917)], "A2A", (684, 901), True)
+    flecha(ax, [(974, 917), (1081, 917)], doble=True)
     flecha(ax, [(1305, 354), (1305, 486)], "Modelo entrenado, T y τ", (1190, 402))
-    texto(ax, 40, 877, "A2A: protocolo con que los agentes conversan entre sí.     "
+    texto(ax, 40, 1012, "A2A: protocolo con que los agentes conversan entre sí.     "
           "MCP: protocolo con que un agente usa herramientas.     "
           "LLM: modelo de lenguaje (Gemma 4).")
 

@@ -13,7 +13,7 @@ Profesores: Francisco Muñoz (evalúa este trabajo) y Gonzalo Acuña
 | Pauta | **Opción C — Agentes de IA**, del enunciado del Laboratorio 2 (`docs/enunciado_lab2.pdf`, sección 5) |
 | Dataset del modelo propio | **LAMES**: parches satelitales RGB de faenas mineras grandes de Chile, CC BY 4.0 |
 | Meteorólogo (Parte 2) | Jena Climate, con el código de la Opción B, como pide el enunciado |
-| Estado | 🚧 Listos: datos y EDA (01), modelo (02), experimento central (03), agente (04) y modelos del meteorólogo (05). En desarrollo: sistema multiagente (06), con la comparación lista y la extensión pendiente |
+| Estado | 🚧 Listos: datos y EDA (01), modelo (02), experimento central (03), agente (04) y modelos del meteorólogo (05). En desarrollo: sistema multiagente (06), con la comparación y la extensión listas y las conclusiones pendientes |
 
 ## El problema
 
@@ -31,12 +31,13 @@ confianza, y el agente decide si responde o se abstiene. El experimento central 
 ## Arquitectura
 
 <p align="center">
-  <img src="assets/arquitectura.png" alt="Arriba, preparación del modelo: imágenes de LAMES, conjunto propio, ResNet-18, calibración y umbral. Abajo, uso del asistente: la persona consulta al coordinador, que reparte el trabajo entre el analista y el meteorólogo, cada uno con su modelo" width="900">
+  <img src="assets/arquitectura.png" alt="Arriba, preparación del modelo: imágenes de LAMES, conjunto propio, ResNet-18, calibración y umbral. Abajo, uso del asistente: la persona consulta al coordinador, que reparte el trabajo entre el analista y el meteorólogo, cada uno con su modelo, y pide los informes al redactor, que los verifica con código" width="900">
 </p>
 
 La primera parte se ejecuta una sola vez y entrega el modelo calibrado. La segunda ocurre en cada
-consulta. El sistema multiagente y su comparación con un agente único están en el
-notebook 06; la extensión y las conclusiones están en desarrollo.
+consulta. El sistema multiagente, su comparación con un agente único y la extensión (un agente
+redactor de informes, construido con LangGraph) están en el notebook 06; las conclusiones
+están en desarrollo.
 
 ## Qué se obtiene
 
@@ -196,6 +197,7 @@ notebooks/          01 datos y EDA, 02 modelo, 03 experimento central, 04 agente
                     00 = código inicial del profesor
 scripts/            servidor_mcp.py: servidor de herramientas del agente
                     agente_analista.py y agente_meteorologico.py: especialistas A2A
+                    agente_redactor.py: redactor de informes, hecho con LangGraph
                     pronostico.py: herramienta del meteorólogo
                     agentes.py: funciones comunes de los agentes
                     evaluacion.py: puntuación automática de las tareas
