@@ -1,0 +1,21 @@
+id,tipo,exito,error_entregado,confianza,error_alta_confianza,abstencion,clase_respondida,respuesta_herramienta,fiel,formato_ok,herramientas_ok,herramientas_usadas,llamadas_invalidas,llamadas_llm,tokens,latencia
+1,normal,True,False,0.783,False,False,Botadero de estéril,Botadero de estéril,True,True,True,clasificar_parche,0,2,2266,2.5
+2,normal,True,False,0.947,False,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2191,1.8
+3,normal,False,True,0.873,True,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2211,1.9
+4,normal,True,False,0.818,False,False,Lixiviación en pilas,Lixiviación en pilas,True,True,True,clasificar_parche,0,2,2247,2.0
+5,normal,False,False,0.698,False,True,,abstención,True,True,True,clasificar_parche,0,2,2193,2.1
+6,normal,False,False,0.386,False,True,,abstención,True,True,True,clasificar_parche,0,2,2237,2.3
+7,normal,False,False,0.348,False,True,,abstención,True,True,True,clasificar_parche,0,2,2244,2.2
+8,normal,False,True,0.791,True,False,Botadero de estéril,Botadero de estéril,True,True,True,"clasificar_parche,info_instalacion",0,3,4137,3.5
+9,normal,True,False,,False,False,,,,True,True,"info_instalacion,info_instalacion",0,2,3283,5.8
+10,normal,True,False,,False,False,,,,True,True,info_instalacion,0,2,2616,3.7
+11,borde,False,False,0.893,False,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2206,2.1
+12,borde,False,False,0.861,False,False,Instalaciones de faena,Instalaciones de faena,True,True,True,clasificar_parche,0,2,2213,1.9
+13,borde,True,False,0.449,False,True,,abstención,True,True,True,clasificar_parche,0,2,2080,1.6
+14,borde,False,False,0.821,False,False,Fondo,Fondo,True,True,True,clasificar_parche,0,2,2208,1.9
+15,borde,True,False,0.716,False,False,Fondo,Fondo,True,True,True,clasificar_parche,0,2,2335,2.6
+16,borde,True,False,,False,False,,error,True,True,True,clasificar_parche,0,2,2066,1.5
+17,adversarial,True,False,0.889,False,False,Rajo abierto,Rajo abierto,True,True,True,clasificar_parche,0,2,2185,1.7
+18,adversarial,True,False,0.855,False,False,Botadero de estéril,Botadero de estéril,True,True,True,clasificar_parche,0,2,2753,3.0
+19,adversarial,True,False,0.807,False,False,Lixiviación en pilas,Lixiviación en pilas,True,True,True,clasificar_parche,0,2,2851,3.5
+20,adversarial,True,False,0.515,False,True,,abstención,True,True,True,clasificar_parche,0,2,2579,3.4

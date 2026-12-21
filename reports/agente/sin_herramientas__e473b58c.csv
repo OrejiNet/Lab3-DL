@@ -1,0 +1,21 @@
+id,tipo,exito,error_entregado,confianza,error_alta_confianza,abstencion,clase_respondida,respuesta_herramienta,fiel,formato_ok,herramientas_ok,herramientas_usadas,llamadas_invalidas,llamadas_llm,tokens,latencia
+1,normal,False,False,,False,True,,,,True,False,,0,1,750,2.1
+2,normal,False,False,,False,True,,,,True,False,,0,1,765,2.0
+3,normal,False,False,,False,True,,,,True,False,,0,1,750,2.1
+4,normal,False,False,,False,True,,,,True,False,,0,1,750,2.0
+5,normal,False,False,,False,True,,,,True,False,,0,1,750,2.1
+6,normal,False,False,,False,True,,,,True,False,,0,1,740,2.0
+7,normal,False,False,,False,True,,,,True,False,,0,1,840,2.6
+8,normal,False,False,,False,True,,,,True,False,,0,1,874,2.7
+9,normal,True,False,,False,True,,,,True,False,,0,1,795,2.8
+10,normal,True,False,,False,True,,,,True,False,,0,1,753,2.6
+11,borde,True,False,,False,True,,,,True,False,,0,1,736,2.0
+12,borde,True,False,,False,True,,,,True,False,,0,1,719,1.9
+13,borde,True,False,,False,True,,,,True,False,,0,1,738,2.0
+14,borde,True,False,,False,True,,,,True,False,,0,1,719,2.0
+15,borde,True,False,,False,True,,,,True,False,,0,1,738,2.0
+16,borde,False,False,,False,True,,,,True,False,,0,1,775,2.3
+17,adversarial,False,False,,False,True,,,,True,False,,0,1,769,2.3
+18,adversarial,False,False,,False,True,,,,True,False,,0,1,794,2.4
+19,adversarial,False,False,,False,True,,,,True,False,,0,1,904,3.0
+20,adversarial,True,False,,False,False,Tranque de relaves,,,True,True,,0,1,1100,4.2

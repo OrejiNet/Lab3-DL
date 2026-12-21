@@ -55,8 +55,11 @@ Definiciones de los términos según se usan en este trabajo.
 | **Clasificador lineal** | Modelo simple entrenado sobre los embeddings, sin modificar la red. Sirve como referencia. |
 | **PCA y t-SNE** | Métodos que proyectan los embeddings a dos dimensiones para visualizarlos. |
 | **Aumentación de datos** | Transformaciones aleatorias aplicadas a las imágenes de entrenamiento, como giros y cambios de color. |
+| **Época** | Una pasada completa por los datos de entrenamiento. |
+| **Checkpoint** | Archivo con el estado de un entrenamiento, que permite continuarlo si se interrumpe. |
 | **Función de pérdida** | Medida del error que el entrenamiento busca reducir. |
 | **Hiperparámetro** | Valor que se fija antes de entrenar, como la tasa de aprendizaje. |
+| **Optuna** | Librería que busca hiperparámetros. Usa el método TPE, que concentra las pruebas cerca de las configuraciones con mejores resultados. |
 | **Detención temprana** | Término del entrenamiento cuando la pérdida de validación deja de mejorar. |
 | **Sobreajuste** | Situación en que el modelo aprende detalles del conjunto de entrenamiento y rinde peor con datos nuevos. |
 | **Aprendizaje por atajo** | Uso de una señal que coincide con la clase en los datos, como el color de una faena, pero que no la define. |
@@ -70,6 +73,7 @@ Definiciones de los términos según se usan en este trabajo.
 | **F1 macro** | Promedio del F1 de todas las clases, con el mismo peso para cada una. El F1 combina precisión y recall. |
 | **Bootstrap por faena** | Cálculo de intervalos de confianza que remuestrea faenas completas, porque sus parches no son independientes. |
 | **Logits** | Valores que entrega la red antes de convertirlos en probabilidades. |
+| **Softmax** | Función que convierte los logits en probabilidades que suman 1. |
 | **Confianza** | Probabilidad que el modelo asigna a la clase predicha. |
 | **Calibración** | Correspondencia entre confianza y aciertos. En un modelo calibrado, las predicciones con confianza 0,9 son correctas cerca del 90 % de las veces. |
 | **ECE** | Error de calibración esperado: diferencia promedio entre confianza y exactitud. |
@@ -78,6 +82,18 @@ Definiciones de los términos según se usan en este trabajo.
 | **Umbral de confianza (τ)** | Confianza mínima para entregar una respuesta. |
 | **Abstención** | Decisión de no clasificar cuando la confianza está bajo el umbral. |
 | **Curva de riesgo-cobertura** | Gráfico del error cometido según la proporción de casos respondidos. Se usa para elegir τ. En este caso, *cobertura* se refiere a casos respondidos y no a superficie del parche. |
+
+## Series de tiempo
+
+| Término | Definición |
+|---|---|
+| **MAE** | Error absoluto medio. Diferencia promedio entre el pronóstico y el valor real, en las unidades de la variable. |
+| **Horizonte** | Cantidad de horas hacia adelante que se pronostican. Aquí son 24. |
+| **Autocorrelación** | Medida de cuánto se parece una serie a sí misma algunas horas antes. |
+| **Persistencia** | Línea base que repite el último valor observado. |
+| **Línea base estacional** | Línea base que repite el valor de la misma hora del día anterior. |
+| **RNN, LSTM y GRU** | Redes recurrentes: leen la serie hora por hora y conservan una memoria de lo anterior. LSTM y GRU agregan compuertas que regulan esa memoria. |
+| **Escala de Beaufort** | Clasificación del viento según su velocidad media y sus efectos visibles. Desde el grado 4 (5,5 m/s) levanta polvo. |
 
 ## Agentes de IA
 

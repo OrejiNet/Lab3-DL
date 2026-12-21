@@ -190,13 +190,20 @@ La fuente es Space Grotesk (licencia OFL, `assets/fuentes/`).
 ## Estructura
 
 ```
-datos/lames/        parquet de LAMES (no versionados)
-notebooks/          00 = código inicial del profesor; los del trabajo van numerados
-scripts/            01 cuenta clases en parquet locales, 02 en los 42 sin bajarlos,
+notebooks/          01 datos y EDA, 02 modelo, 03 experimento central, 04 agente,
+                    05 meteorólogo; 00 = código inicial del profesor
+scripts/            servidor_mcp.py: servidor de herramientas del agente
+                    parches.py: lectura y transformación de los parches
+                    01 cuenta clases en parquet locales, 02 en los 42 sin bajarlos,
                     03 imágenes de origen por partición, 04 índice de parches,
                     05 conjunto etiquetado, 06 clases por faena en los 42 archivos,
                     07 imágenes que muestran el mismo terreno
+artefactos/         modelo del analista (los pesos no se versionan), su temperatura y
+                    su umbral; modelos del meteorólogo
+tareas/             las 20 tareas del agente y sus imágenes
+reports/            tablas generadas; en reports/agente, resultados y trazas del agente
 docs/               enunciado, glosario y referencias
-reports/            figuras y tablas generadas
-checkpoints/        pesos del modelo (no versionados)
+assets/             banner, diagrama y los scripts que los generan
+datos/              LAMES, Jena Climate y el conjunto propio (no versionados)
+checkpoints/        pesos de los entrenamientos y búsquedas (no versionados)
 ```

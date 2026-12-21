@@ -73,9 +73,9 @@ def flecha(ax, puntos, etiqueta="", posicion=None, doble=False):
 
 
 def dibujar_red(ax, x, base):
-    """Etapas de ResNet-18: en gris las que no cambian y en azul las que se ajustan."""
-    for altura, color in ((96, GRIS), (84, GRIS), (70, GRIS), (56, GRIS), (42, AZUL)):
-        ax.add_patch(Rectangle((x, base - 48 - altura / 2), 30, altura, facecolor=color))
+    """Etapas de ResNet-18, en gris, y la salida nueva, en azul: es lo único entrenado."""
+    for altura in (96, 84, 70, 56, 42):
+        ax.add_patch(Rectangle((x, base - 48 - altura / 2), 30, altura, facecolor=GRIS))
         x += 42
     for numero in range(6):
         ax.add_patch(Rectangle((x + 8, base - 88 + numero * 14), 10, 10, facecolor=AZUL_OSCURO))
@@ -104,10 +104,9 @@ def dibujar_preparacion(ax):
     dibujar_red(ax, 730, 232)
     ax.add_patch(Rectangle((730, 263), 13, 13, facecolor=GRIS))
     texto(ax, 752, 270, "Capas preentrenadas con ImageNet, fijas")
-    ax.add_patch(Rectangle((730, 291), 13, 13, facecolor=AZUL))
-    texto(ax, 752, 298, "Últimas capas, ajustadas con los parches")
-    ax.add_patch(Rectangle((730, 319), 13, 13, facecolor=AZUL_OSCURO))
-    texto(ax, 752, 326, "Salida nueva: una probabilidad por clase")
+    ax.add_patch(Rectangle((730, 291), 13, 13, facecolor=AZUL_OSCURO))
+    texto(ax, 752, 289, "Salida nueva, entrenada con los parches:\nuna probabilidad por clase",
+          va="top")
     caja(ax, (1150, 85, 310, 265), "Calibración y umbral",
          "Temperatura T: corrige la\nconfianza para que coincida\ncon los aciertos reales\n\n"
          "Umbral τ: confianza mínima\npara responder. Bajo ese\nvalor, no se entrega clase")
