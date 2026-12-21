@@ -55,3 +55,6 @@ desktop.ini
 
 # ---- Borradores de correos (personales, no van al repo público) ----
 docs/correo_*
+
+# ---- Registros de los servicios del agente ----
+reports/registros/**
