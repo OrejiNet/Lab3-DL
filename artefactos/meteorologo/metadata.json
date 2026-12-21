@@ -1,0 +1,64 @@
+{
+  "fuente": "Jena Climate 2009-2016 (Instituto Max Planck de Biogeoquímica), horaria",
+  "variables": [
+    "T (degC)",
+    "p (mbar)",
+    "rh (%)",
+    "wv (m/s)"
+  ],
+  "L": 72,
+  "H": 24,
+  "periodo": 24,
+  "escalador": {
+    "media": [
+      9.100216,
+      988.659307,
+      75.939661,
+      2.152796
+    ],
+    "desviacion": [
+      8.644133,
+      8.295437,
+      16.459972,
+      1.451313
+    ]
+  },
+  "modelos": {
+    "T (degC)": {
+      "archivo": "temperatura.pt",
+      "modelo": "RNN",
+      "clase": "RNNForecaster",
+      "argumentos": {
+        "n_features": 4,
+        "horizon": 24,
+        "cell": "rnn",
+        "hidden": 64,
+        "num_layers": 2
+      },
+      "config_id": "a114cafb",
+      "mae_prueba": {
+        "Persistencia": 3.139,
+        "Estacional": 2.495,
+        "RNN": 1.727
+      }
+    },
+    "wv (m/s)": {
+      "archivo": "viento.pt",
+      "modelo": "RNN",
+      "clase": "RNNForecaster",
+      "argumentos": {
+        "n_features": 4,
+        "horizon": 24,
+        "cell": "rnn",
+        "hidden": 64,
+        "num_layers": 2
+      },
+      "config_id": "1542b9e0",
+      "mae_prueba": {
+        "Persistencia": 1.195,
+        "Estacional": 1.235,
+        "RNN": 0.912
+      }
+    }
+  }
+}

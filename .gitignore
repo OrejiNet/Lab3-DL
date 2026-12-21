@@ -13,6 +13,8 @@ checkpoints/**
 *.pth
 *.ckpt
 *.onnx
+# Excepción: los modelos del meteorólogo pesan pocos KB y el agente los necesita para ejecutarse.
+!artefactos/meteorologo/*.pt
 
 # ---- Reportes generados ----
 reports/figures/**
