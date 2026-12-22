@@ -218,7 +218,7 @@ scripts/            servidor_mcp.py: servidor de herramientas del agente
                     03 imágenes de origen por partición, 04 índice de parches,
                     05 conjunto etiquetado, 06 clases por faena en los 42 archivos,
                     07 imágenes que muestran el mismo terreno
-artefactos/         modelo del analista (los pesos no se versionan), su temperatura y
+artefactos/         modelo del analista (modelo.pt, 45 MB), su temperatura y
                     su umbral; modelos del meteorólogo
 tareas/             las 20 tareas del agente, las 6 del multiagente y sus imágenes
 reports/            tablas generadas; en reports/agente, resultados y trazas del agente
